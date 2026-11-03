@@ -134,6 +134,19 @@
 6. **组件复用**：优先使用 \`component-library.md\` 定义的组件及其变体，禁止为同一视觉重复造轮子。
 7. **禁止**使用框架默认样式或浏览器默认样式替代设计令牌；禁止以近似值替代设计令牌；禁止忽略间距系统；禁止布局与原型明显不符。
 
+### UI 契约保真（阻塞）
+
+> 仅当 `requirement/ui/ui-contract.yaml` 存在时生效。这是 apply 阶段的完成门禁，不是建议。
+
+1. **实现前**读取 `ui-contract.yaml` 与 `design/{ui-slug}/ui-map.md`；把每个 `required` 区域实现为独立组件或独立区块，并在对应 DOM 节点保留同名 `data-region`。
+2. **禁止**用统一配置驱动骨架、通用页面容器或一张表格替代契约中的多个结构；只有契约区域集合完全一致的页面才允许复用页面骨架。
+3. 保存 / 确认 / 发布等 `data-cta` **必须**位于 ui-map 指定的区域；**禁止**提升为页面级统一按钮。
+4. `stepper.present=false` 的页面**禁止**渲染全局向导；`present=true` 时向导区域、位置与状态文案必须与契约一致。
+5. `data-role="canvas"` 的区域**必须**以可视化方式实现（SVG / Canvas / 可视化 DOM），**禁止**用表格或文字列表代替。
+6. **必须**为每个页面编写或更新 DOM 保真用例：原型与实现的 `data-region` 集合、顺序、父子关系一致，CTA 归属正确；按 desktop / tablet / mobile 固定视口归档截图。
+7. **必须**写入 `design/{ui-slug}/fidelity_report.md`，记录逐页区域覆盖率、DOM 用例结果、截图路径与遗留偏差。
+8. `required` 区域缺失、区域结构不一致、CTA 或 stepper 位置错误时，**禁止**把 plan 对应步骤标记 `- [x]`，**禁止**进入 verify。
+
 ### 契约桩（BFF 南向网关）
 
 1. BFF 南向网关 port 接口与 MockClient / RealClient **均由交互上下文定义与实现**；后端限界上下文团队不写 BFF 代码。

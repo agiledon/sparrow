@@ -37,10 +37,12 @@ export const sharedScripts: Record<string, string> = {
 
 import _wf_sparrow_apply_activity_md from './workflows/sparrow-apply/activity.md';
 import _wf_sparrow_apply_assets_code_review_md from './workflows/sparrow-apply/assets/code_review.md';
+import _wf_sparrow_apply_assets_fidelity_report_md from './workflows/sparrow-apply/assets/fidelity_report.md';
 import _wf_sparrow_apply_checkpoint_md from './workflows/sparrow-apply/checkpoint.md';
 import _wf_sparrow_apply_guideline_md from './workflows/sparrow-apply/guideline.md';
 import _wf_sparrow_apply_references_apply_rules_md from './workflows/sparrow-apply/references/apply-rules.md';
 import _wf_sparrow_apply_references_interaction_apply_md from './workflows/sparrow-apply/references/interaction-apply.md';
+import _wf_sparrow_apply_references_prototype_fidelity_md from './workflows/sparrow-apply/references/prototype-fidelity.md';
 import _wf_sparrow_apply_steps_01_gate_md from './workflows/sparrow-apply/steps/01-gate.md';
 import _wf_sparrow_apply_steps_02_context_md from './workflows/sparrow-apply/steps/02-context.md';
 import _wf_sparrow_apply_steps_03_rules_md from './workflows/sparrow-apply/steps/03-rules.md';
@@ -52,6 +54,7 @@ import _wf_sparrow_architecture_assets_bounded_contexts_md from './workflows/spa
 import _wf_sparrow_architecture_assets_frontend_md from './workflows/sparrow-architecture/assets/frontend.md';
 import _wf_sparrow_architecture_assets_spec_interaction_md from './workflows/sparrow-architecture/assets/spec-interaction.md';
 import _wf_sparrow_architecture_assets_spec_md from './workflows/sparrow-architecture/assets/spec.md';
+import _wf_sparrow_architecture_assets_ui_map_md from './workflows/sparrow-architecture/assets/ui-map.md';
 import _wf_sparrow_architecture_checkpoint_md from './workflows/sparrow-architecture/checkpoint.md';
 import _wf_sparrow_architecture_guideline_md from './workflows/sparrow-architecture/guideline.md';
 import _wf_sparrow_architecture_references_bc_tiers_md from './workflows/sparrow-architecture/references/bc-tiers.md';
@@ -135,11 +138,13 @@ import _wf_sparrow_requirement_assets_quality_md from './workflows/sparrow-requi
 import _wf_sparrow_requirement_assets_scenario_md from './workflows/sparrow-requirement/assets/scenario.md';
 import _wf_sparrow_requirement_assets_service_md from './workflows/sparrow-requirement/assets/service.md';
 import _wf_sparrow_requirement_assets_subdomain_md from './workflows/sparrow-requirement/assets/subdomain.md';
+import _wf_sparrow_requirement_assets_ui_contract_yaml from './workflows/sparrow-requirement/assets/ui-contract.yaml';
 import _wf_sparrow_requirement_assets_ui_spec_md from './workflows/sparrow-requirement/assets/ui-spec.md';
 import _wf_sparrow_requirement_checkpoint_md from './workflows/sparrow-requirement/checkpoint.md';
 import _wf_sparrow_requirement_guideline_md from './workflows/sparrow-requirement/guideline.md';
 import _wf_sparrow_requirement_references_business_service_rules_md from './workflows/sparrow-requirement/references/business-service-rules.md';
 import _wf_sparrow_requirement_references_subdomain_rules_md from './workflows/sparrow-requirement/references/subdomain-rules.md';
+import _wf_sparrow_requirement_scripts_build_ui_contract_mjs from './workflows/sparrow-requirement/scripts/build-ui-contract.mjs';
 import _wf_sparrow_requirement_scripts_ensure_change_workspace_mjs from './workflows/sparrow-requirement/scripts/ensure-change-workspace.mjs';
 import _wf_sparrow_requirement_steps_01_mode_md from './workflows/sparrow-requirement/steps/01-mode.md';
 import _wf_sparrow_requirement_steps_02_input_md from './workflows/sparrow-requirement/steps/02-input.md';
@@ -186,9 +191,11 @@ export const skillTemplates: Record<string, string> = {
 export const skillExtras: Record<string, Record<string, string>> = {
   'sparrow-apply': {
     'assets/code_review.md': _wf_sparrow_apply_assets_code_review_md,
+    'assets/fidelity_report.md': _wf_sparrow_apply_assets_fidelity_report_md,
     'checkpoint.md': _wf_sparrow_apply_checkpoint_md,
     'references/apply-rules.md': _wf_sparrow_apply_references_apply_rules_md,
     'references/interaction-apply.md': _wf_sparrow_apply_references_interaction_apply_md,
+    'references/prototype-fidelity.md': _wf_sparrow_apply_references_prototype_fidelity_md,
     'steps/01-gate.md': _wf_sparrow_apply_steps_01_gate_md,
     'steps/02-context.md': _wf_sparrow_apply_steps_02_context_md,
     'steps/03-rules.md': _wf_sparrow_apply_steps_03_rules_md,
@@ -201,6 +208,7 @@ export const skillExtras: Record<string, Record<string, string>> = {
     'assets/frontend.md': _wf_sparrow_architecture_assets_frontend_md,
     'assets/spec-interaction.md': _wf_sparrow_architecture_assets_spec_interaction_md,
     'assets/spec.md': _wf_sparrow_architecture_assets_spec_md,
+    'assets/ui-map.md': _wf_sparrow_architecture_assets_ui_map_md,
     'checkpoint.md': _wf_sparrow_architecture_checkpoint_md,
     'references/bc-tiers.md': _wf_sparrow_architecture_references_bc_tiers_md,
     'references/frontend-architecture.md': _wf_sparrow_architecture_references_frontend_architecture_md,
@@ -284,10 +292,12 @@ export const skillExtras: Record<string, Record<string, string>> = {
     'assets/scenario.md': _wf_sparrow_requirement_assets_scenario_md,
     'assets/service.md': _wf_sparrow_requirement_assets_service_md,
     'assets/subdomain.md': _wf_sparrow_requirement_assets_subdomain_md,
+    'assets/ui-contract.yaml': _wf_sparrow_requirement_assets_ui_contract_yaml,
     'assets/ui-spec.md': _wf_sparrow_requirement_assets_ui_spec_md,
     'checkpoint.md': _wf_sparrow_requirement_checkpoint_md,
     'references/business-service-rules.md': _wf_sparrow_requirement_references_business_service_rules_md,
     'references/subdomain-rules.md': _wf_sparrow_requirement_references_subdomain_rules_md,
+    'scripts/build-ui-contract.mjs': _wf_sparrow_requirement_scripts_build_ui_contract_mjs,
     'scripts/ensure-change-workspace.mjs': _wf_sparrow_requirement_scripts_ensure_change_workspace_mjs,
     'steps/01-mode.md': _wf_sparrow_requirement_steps_01_mode_md,
     'steps/02-input.md': _wf_sparrow_requirement_steps_02_input_md,
@@ -343,6 +353,7 @@ import _h_common_always_interactive_interaction_md from './harness/common/always
 import _h_common_conditional_brownfield_md from './harness/common/conditional/brownfield.md';
 import _h_constitution_md from './harness/constitution.md';
 import _h_design_api_design_md from './harness/design/api-design.md';
+import _h_design_ui_fidelity_md from './harness/design/ui-fidelity.md';
 import _h_model_architecture_md from './harness/model/architecture.md';
 import _h_model_domain_modeling_md from './harness/model/domain-modeling.md';
 import _h_model_view_modeling_md from './harness/model/view-modeling.md';
@@ -354,7 +365,7 @@ export interface BundledHarnessEntry { relPath: string; title: string; body: str
 
 export const bundledHarnessBodies: Record<string, { title: string; body: string }> = {
   'apply/implementation.md': { title: "代码实现约束（apply / implementation）", body: _h_apply_implementation_md },
-  'arch/bounded-contexts.md': { title: "限界上下文约束（arch / bounded-contexts）", body: _h_arch_bounded_contexts_md },
+  'arch/bounded-contexts.md': { title: "限界上下文（Bounded Context）约束（arch / bounded-contexts）", body: _h_arch_bounded_contexts_md },
   'arch/frontend.md': { title: "前端架构约束（arch / frontend）", body: _h_arch_frontend_md },
   'arch/spec-slice.md': { title: "规格切片约束（arch / spec-slice）", body: _h_arch_spec_slice_md },
   'common/README.md': { title: "通用约束（common）", body: _h_common_README_md },
@@ -363,11 +374,12 @@ export const bundledHarnessBodies: Record<string, { title: string; body: string 
   'common/conditional/brownfield.md': { title: "棕地项目约束（brownfield）", body: _h_common_conditional_brownfield_md },
   'constitution.md': { title: "Sparrow 约束资产宪法（Harness Constitution）", body: _h_constitution_md },
   'design/api-design.md': { title: "API 设计约束（design / api-design）", body: _h_design_api_design_md },
+  'design/ui-fidelity.md': { title: "UI 保真验证约束（design / ui-fidelity）", body: _h_design_ui_fidelity_md },
   'model/architecture.md': { title: "领域建模架构约束（model / architecture）", body: _h_model_architecture_md },
   'model/domain-modeling.md': { title: "领域建模约束（model / domain-modeling）", body: _h_model_domain_modeling_md },
   'model/view-modeling.md': { title: "View Model 建模约束（model / view-modeling）", body: _h_model_view_modeling_md },
   'requirement/ingest-cli.md': { title: "原始需求文档 ingest（requirement）", body: _h_requirement_ingest_cli_md },
   'requirement/requirements.md': { title: "需求约束（requirement / requirements）", body: _h_requirement_requirements_md },
-  'requirement/subdomains.md': { title: "子领域约束（requirement / subdomains）", body: _h_requirement_subdomains_md },
+  'requirement/subdomains.md': { title: "子领域（Subdomain）约束（requirement / subdomains）", body: _h_requirement_subdomains_md },
 };
 

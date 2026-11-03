@@ -5,6 +5,7 @@
 相对 `docs/sparrow/change/current/{activeChangeId}/`：
 
 - 写入 `design/{slug}/verify_report.md`，问题按 P0–P3 分级并给出建议
+- 交互上下文：实际运行 UI 保真用例，并在 `verify_report.md` 写入逐页核对表
 - 更新 `project.md`
 
 ## 按需加载

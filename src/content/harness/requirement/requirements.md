@@ -128,3 +128,33 @@
 1. 原型必须可独立打开和交互，使用语义化 HTML，**禁止**仅放置静态截图。
 2. 原型交互必须与操作流程一致，并体现设计令牌。
 3. 原型是 sparrow-apply 阶段 UI 实现的视觉基准。
+
+### 原型标注纪律
+
+原型不仅要人可读，还要机器可校验。每个页面按下列属性标注：
+
+| 标注 | 位置 | 作用 |
+|------|------|------|
+| `data-page` | 页面主容器（`<main>`） | 页面 slug，必须与 `ui-spec.md` 页面名对应 |
+| `data-region` | 每个可见布局区域 | 区域唯一 ID；下游实现必须还原同名区域 |
+| `data-role` | 区域 | 语义角色，如 `header` / `toolbar` / `canvas` / `panel` / `table` / `list` / `matrix` / `timeline` / `stepper` |
+| `data-component` | 区域 | 预期组件名（如 `ValueStreamCanvas`） |
+| `data-required="false"` | 区域 | 可选区域；默认所有区域必现 |
+| `data-action` | 按钮 / 链接 / 输入控件 | 操作 ID，与 `api.md` / 业务服务动作对应 |
+| `data-cta` | 按钮 | `primary` / `secondary`；保存、确认、发布等主操作必须标注 |
+| `data-label` | 控件 | 可选；缺省取控件文本 |
+
+标注规则：
+
+1. **必须**为主容器、每个业务卡片、工具条、画布、页签面板、向导条标注 `data-region`。
+2. 保存 / 确认 / 发布类按钮**必须** `data-cta`，并放在其所属业务区域的 `data-region` 内；区域归属由 DOM 嵌套决定。
+3. 画布、时间线、分栏、矩阵等结构必须各自成为独立区域，**禁止**用一张表格区域概括多个结构。
+4. 同一页面新增或移动区域时，必须同步重新生成 UI 契约。
+
+### UI 契约纪律
+
+1. 原型写完后**必须**执行 `scripts/build-ui-contract.mjs` 生成 `requirement/ui/ui-contract.yaml`。
+2. 脚本对缺少 `data-region` 的页面**非零退出**；此时禁止进入架构阶段。
+3. `ui-contract.yaml` 是页面结构的唯一真相源：架构、模型、计划、实现、验证都读取它，不再各自解释原型 HTML。
+4. 原型变更后**必须**重新生成契约；`prototypeHash` 变化即视为页面结构变更。
+5. 无 UI 需求时不执行本节，也不生成 `requirement/ui/`。

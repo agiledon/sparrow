@@ -38,18 +38,32 @@ edge/
 - \`docs/sparrow/change/current/{activeChangeId}/requirement/ui/ui-spec.md\` — 页面结构、布局、交互方式
 - \`docs/sparrow/change/current/{activeChangeId}/requirement/ui/design-tokens.md\` — 色彩体系、字体层级、间距、圆角/阴影
 - \`docs/sparrow/change/current/{activeChangeId}/requirement/ui/components/component-library.md\` — 组件定义与变体
-- \`docs/sparrow/change/current/{activeChangeId}/requirement/ui/prototypes/*.html\` — 视觉与交互基准（颜色 / 位置 / 大小 / 布局 1:1 还原）
+- \`docs/sparrow/change/current/{activeChangeId}/requirement/ui/ui-contract.yaml\` — 机器可校验的页面区域 / 操作 / CTA / stepper 契约
+- \`docs/sparrow/change/current/{activeChangeId}/design/{ui-slug}/ui-map.md\` — 区域 → 组件映射
+- \`docs/sparrow/change/current/{activeChangeId}/requirement/ui/prototypes/*.html\` — 视觉与交互基准（颜色 / 位置 / 大小 / 布局）
 
 ### 前端代码生成规则
 
-1. **页面组件**按 ui-spec.md 的页面结构 / 布局 / 交互方式 + model.md 的组件树实现
+1. **页面组件**按 `ui-contract.yaml` 的区域清单 + `ui-map.md` 的组件映射 + model.md 的组件树实现；每个 `required` 区域对应独立组件/区块
 2. **视觉样式**必须严格遵循 design-tokens.md（色彩、字体、间距、圆角/阴影），组件复用 component-library.md 的定义与变体，禁止近似色、魔数尺寸
-3. **视觉保真**：颜色、位置、大小、布局必须 1:1 还原 \`prototypes/*.html\` 原型，禁止明显偏差（见约束资产 \`apply/implementation.md\`「UI 视觉保真」）
-4. **服务层**调用 BFF 端点（不直接调用限界上下文（Bounded Context） API），端点路径、方法、请求/响应字段与 api.md 契约一致
-5. **适配层**实现 ViewModel ↔ BFF 响应的字段映射
-6. **状态管理**按 model.md 的数据流模型配置
-7. **Web 端响应式**：支持不同分辨率与终端（桌面 / 平板 / 移动），布局自适应
-8. **桌面窗体端（如 QT / QML）**：是否同进程部署由用户确定（给出选项并说明利弊，确认后实现）；窗体没有 CSS，遵循 QT 最佳实践（见约束资产 \`apply/implementation.md\`「桌面窗体端（QT）最佳实践」）
+3. **结构保真**：原型与实现共享 `data-region` 锚点；区域集合、顺序、父子关系必须一致。**禁止**把多个结构不同的页面压成通用骨架（见约束资产 `apply/implementation.md`「UI 契约保真」）
+4. **位置保真**：`data-cta` 按钮必须在 ui-map 指定区域内；stepper 仅按契约出现
+5. **可视化保真**：`data-role="canvas"` 区域必须实现为可视化组件，禁止表格化
+6. **服务层**调用 BFF 端点（不直接调用限界上下文（Bounded Context） API），端点路径、方法、请求/响应字段与 api.md 契约一致
+7. **适配层**实现 ViewModel ↔ BFF 响应的字段映射
+8. **状态管理**按 model.md 的数据流模型配置
+9. **Web 端响应式**：支持不同分辨率与终端（桌面 / 平板 / 移动），布局自适应
+10. **桌面窗体端（如 QT / QML）**：是否同进程部署由用户确定（给出选项并说明利弊，确认后实现）；窗体没有 CSS，遵循 QT 最佳实践（见约束资产 \`apply/implementation.md\`「桌面窗体端（QT）最佳实践」）
+
+### 保真执行顺序（强制）
+
+1. 读 `ui-contract.yaml`，逐页列出 `required` 区域与 CTA 归属。
+2. 读 `ui-map.md`，确认每个区域的目标组件。
+3. 逐区域实现组件，保留 `data-region`；`canvas` 区域用可视化实现。
+4. 按 ui-map 放置 CTA 与 stepper。
+5. 编写/更新 Playwright DOM 保真用例并运行。
+6. 按固定视口截图，更新 `design/{ui-slug}/fidelity_report.md`。
+7. 未通过时回到第 3 步；通过后才可勾选 plan 与进入 code review。
 
 ### BFF 代码生成规则
 
@@ -93,7 +107,11 @@ docs/sparrow/change/current/{activeChangeId}/design/{ui-slug}/code_review.md
 - [ ] 降级策略已实现
 - [ ] **页面视觉样式与 design-tokens.md 严格一致**（色彩、字体、间距、圆角/阴影，无近似色 / 魔数）
 - [ ] **组件复用 component-library.md 定义**（无重复造轮子）
-- [ ] **UI 视觉保真**：颜色、位置、大小、布局与原型页面 1:1 一致，无明显偏差
+- [ ] **UI 契约保真**：每页 `required` 区域覆盖率 100%，区域集合 / 顺序 / 父子关系与 `ui-contract.yaml` 一致
+- [ ] **位置保真**：`data-cta` 位于 ui-map 指定区域；stepper 仅按契约出现
+- [ ] **可视化保真**：`data-role="canvas"` 区域为可视化组件，未表格化
+- [ ] **保真证据**：Playwright DOM 用例通过，固定视口截图已归档，`fidelity_report.md` 已更新
+- [ ] **视觉样式与原型无明显布局差异**（颜色 / 间距偏差按 P2 记录）
 - [ ] **前端调用的 BFF 端点路径/方法/字段与 api.md 契约一致**
 - [ ] **Web 端响应式**：适配不同分辨率与终端（桌面 / 平板 / 移动）
 - [ ] **桌面窗体端**：样式与页面/窗体/前端代码解耦，遵循对应框架（QT 等）最佳实践

@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.6.2]
 
+### Added
+
+- **Machine-checkable UI contract**: Requirement prototypes are annotated with `data-region` / `data-role` / `data-action` / `data-cta`; `build-ui-contract.mjs` emits `requirement/ui/ui-contract.yaml`. Architecture writes `design/{ui-slug}/ui-map.md`, plan tasks carry per-region fidelity acceptance, apply produces `fidelity_report.md` with DOM tests and screenshots, and verify blocks missing regions, collapsed layouts, misplaced CTAs, and table-based canvases.
+  - **可校验 UI 契约**：原型标注区域/操作/CTA，脚本生成契约；架构产出区域→组件映射；计划、实现、验证逐级以契约为门禁，防止用通用骨架替代原型。
+
 ### Changed
 
 - **Requirement input**: `@` paths that are plain text or Markdown (`.txt`, `.text`, `.md`, `.markdown`) are read directly. `.doc`, `.docx`, and `.pdf` still go through `sparrow ingest`.

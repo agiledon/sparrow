@@ -13,9 +13,22 @@ UI 规格尚未生成。询问用户：
 
 ### 如果存在
 
-读取 UI 规格（\`docs/sparrow/change/current/{activeChangeId}/requirement/ui/ui-spec.md\`、\`docs/sparrow/change/current/{activeChangeId}/requirement/ui/design-tokens.md\`），在架构设计中纳入前端考虑。
+读取 UI 规格（\`docs/sparrow/change/current/{activeChangeId}/requirement/ui/ui-spec.md\`、\`docs/sparrow/change/current/{activeChangeId}/requirement/ui/design-tokens.md\`）与机器契约（\`docs/sparrow/change/current/{activeChangeId}/requirement/ui/ui-contract.yaml\`），在架构设计中纳入前端考虑。
 
-> 📐 约束参见 harness \`arch/frontend.md\`。
+> 📐 约束参见 harness \`arch/frontend.md\`「原型 → 组件映射纪律」。
+
+若 `ui-contract.yaml` 不存在，先提示用户回到 sparrow-requirement 重新生成；**禁止**凭原型 HTML 自行推断页面结构。
+
+##### 原型 → 组件映射
+
+按 `assets/ui-map.md` 写入 \`docs/sparrow/change/current/{activeChangeId}/design/{ui-slug}/ui-map.md\`：
+
+1. 读取 `ui-contract.yaml`，逐页列出所有 `required` 区域。
+2. 为每个区域指定唯一组件、设计令牌与操作。
+3. 记录 `data-cta` 的归属区域；保存 / 确认 / 发布按钮不得提升到页面级。
+4. 记录 stepper 是否存在及其区域；`present=false` 的页面不渲染向导。
+5. 画布区域映射为可视化组件，禁止映射为表格。
+6. 覆盖自检：区域未映射或出现悬空映射时，**必须**在本阶段修复。
 
 ---
 
@@ -157,10 +170,13 @@ UI 规格尚未生成。询问用户：
 ## 3. 前端架构图
 {Archify 交互式架构图，展示客户端层 → BFF 聚合层 → 各限界上下文 API}
 
-## 4. API 契约绑定
+## 4. 原型 → 组件映射
+{逐页区域映射摘要；详版见 \`design/{ui-slug}/ui-map.md\`}
+
+## 5. API 契约绑定
 {契约绑定表}
 
-## 5. 前端代码目录结构
+## 6. 前端代码目录结构
 \`\`\`
 frontend/
 ├── features/

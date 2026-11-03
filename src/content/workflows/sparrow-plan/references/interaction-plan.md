@@ -7,6 +7,11 @@
 1. **以页面/交互上下文的用户旅程为粒度**，不以限界上下文（Bounded Context）为粒度
 2. 任务按"基础设施 → BFF → 页面 → 集成"的顺序排列
 3. 同一页面内的前后端任务可以标注并行
+4. 每个页面任务**必须**自带保真验收标准；未通过 UI 契约校验的页面不得标记完成
+
+### 保真前提
+
+计划生成前**必须**读取 `requirement/ui/ui-contract.yaml` 与 `design/{ui-slug}/ui-map.md`。页面任务中的区域清单必须来自契约，**禁止**用“页面骨架”“通用容器”等措辞替代具体区域。
 
 ### 实现计划模板
 
@@ -56,12 +61,18 @@
 **执行方**：\`dev\`
 **可并行**：\`是\`（不同页面可并行开发）
 
+- [ ] 读取 `ui-contract.yaml`，列出本页全部 required 区域
 - [ ] 创建 {PageName} 页面组件
-- [ ] 实现 {ChildComponent} 子组件
+- [ ] 逐区域实现组件（{Region1} → {Component1}、{Region2} → {Component2}…），禁止合并为通用容器
+- [ ] 为页面与区域添加 `data-region` 标识
+- [ ] 还原 CTA 位置：{action} 位于 `{region-id}`
+- [ ] 还原 stepper：{有/无}，位置 `{region-id}`
 - [ ] 实现 {BFF endpoint} BFF 聚合端点
 - [ ] 实现 ViewModel 适配器（{VMName} ↔ BFF 响应映射）
 - [ ] 实现前端服务层（调用 BFF 端点）
 - [ ] 实现状态管理
+- [ ] 编写/更新 Playwright DOM 保真用例（区域集合/顺序/父子关系/CTA 归属）
+- [ ] 运行保真测试并更新 `fidelity_report.md`
 
 ## 任务 6：页面模块开发 — {页面名称2}
 ...
@@ -86,9 +97,21 @@
 
 ## 任务 9：构建验证与评审准备
 
-**执行方**：\`dev\`
+**执行方**：`dev`
 
 - [ ] 运行完整构建与测试套件
+
+## 任务 10：全页面 UI 保真验收
+
+**执行方**：`dev`
+**依赖**：任务 5–8 全部完成
+**可并行**：`否`
+
+- [ ] 对照 `ui-contract.yaml` 检查每页 required 区域覆盖率 = 100%
+- [ ] 运行全部 Playwright DOM 保真用例，结果全绿
+- [ ] 按 desktop / tablet / mobile 固定视口归档截图
+- [ ] 检查 CTA 与 stepper 位置无偏差
+- [ ] 写入 `design/{ui-slug}/fidelity_report.md`；存在 P0/P1 偏差时不得标记完成
 \`\`\`
 
 ### 并行标记规则

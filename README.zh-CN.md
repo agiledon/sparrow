@@ -14,12 +14,15 @@
 
 Sparrow 通过结构化的 DDD 流程，将原始业务需求转化为可投入生产的代码。**核心工作流**指 Sparrow 在 schema 中定义、由 `sparrow init` 安装的全部 workflow skill，包含 **过程工作流**（顺序执行的八步流水线）与 **支持工作流**（如 harness、reconcile 等随时可用的辅助命令）。它引入了 **交互上下文（Interaction Context）** 这一与限界上下文（Bounded Context）并列的一等架构概念，负责所有前端 UI 与 BFF 聚合。后端限界上下文与交互上下文共享同一套标准化的 `design → model → plan → apply` 工作流，且彼此完全正交——无相互依赖，可并行执行。
 
+UI 工作由**机器可校验的原型契约**约束：带标注的 HTML 区域生成 `ui-contract.yaml`；架构阶段把每个区域映射到组件；计划、实现、验证共用同一契约，并通过 DOM 与截图回归拦截结构塌缩、保存按钮错位和画布表格化。
+
 > 📜 版本历史与亮点：参见 [CHANGELOG](./CHANGELOG.md) 与 [GitHub Releases](https://github.com/agiledon/sparrow/releases)。
 
 ## 为什么选择 Sparrow？
 
 - **无厂商锁定**：开箱即用支持 Claude Code、OpenCode、Cursor 和 Pi。使用各工具原生 AI——无需 CrewAI、LangChain 或其他 Agent 框架。
 - **规格驱动**：每一步都产出具体、可版本控制的 Markdown 制品。你始终清楚做了什么决策以及原因。
+- **UI 保真受门禁约束**：带标注的原型生成机器可校验契约；apply 与 verify 用 DOM、截图回归保证页面保留原型的布局、保存按钮位置与画布结构。
 - **原生 DDD**：端到端遵循领域驱动设计：业务服务（Business Service） → 子领域（Subdomain） → 限界上下文 → 领域模型 → 代码。
 - **多语言支持**：支持 Java、Python、Node.js/TypeScript、Go、Rust 和 C++。每个限界上下文可使用不同技术栈。
 - **增量与对话式**：可在任意步骤暂停，通过对话 refine 制品，然后继续。每个 skill 都会读取上一步的最新输出。
@@ -56,13 +59,13 @@ flowchart LR
 
 | 步骤 | 命令 | 层级 | 作用 |
 |------|------|------|------|
-| 1 | `/sparrow-requirement` | 产品级 | V 模型探索（利益相关者（Stakeholder）→ 价值流（Value Stream）→ 端到端业务流程 → 业务服务，再自底向上归纳，Grill Me）+ 质量属性 + [可选] 由端到端业务流程转换的 UI 操作流程 |
-| 2 | `/sparrow-architecture` | 产品级 | 子领域映射为限界上下文（先一对一再调整）+ 薄投影 spec（含 Property）+ [若有 UI] 前端/交互上下文 |
-| 3 | `/sparrow-design @{slug}` | 团队级 | 为限界上下文或交互上下文定义 API 契约与技术栈 |
-| 4 | `/sparrow-model @{slug}` | 团队级 | 领域建模（后端限界上下文）或 ViewModel + 组件建模（交互上下文） |
-| 5 | `/sparrow-plan @{slug}` | 团队级 | 制定含任务清单的实施计划 |
-| 6 | `/sparrow-apply @{slug}` | 团队级 | 生成 DDD 结构化代码（后端）或前端 + BFF 代码（交互上下文） |
-| 7 | `/sparrow-verify @{slug}` | 团队级 | 对照 spec.md、api.md、tech.md、model.md 验证代码实现 |
+| 1 | `/sparrow-requirement` | 产品级 | V 模型探索（利益相关者（Stakeholder）→ 价值流（Value Stream）→ 端到端业务流程 → 业务服务，再自底向上归纳，Grill Me）+ 质量属性 + [可选] UI 操作流程与带标注的 HTML 原型 → `ui-contract.yaml` |
+| 2 | `/sparrow-architecture` | 产品级 | 子领域映射为限界上下文（先一对一再调整）+ 薄投影 spec（含 Property）+ [若有 UI] 前端/交互上下文 + 原型区域到组件的映射 |
+| 3 | `/sparrow-design @{slug}` | 团队级 | 定义 API 契约与技术栈；交互上下文还须记录 UI 保真验证工具与固定视口 |
+| 4 | `/sparrow-model @{slug}` | 团队级 | 领域建模（后端限界上下文）或 ViewModel + 与原型区域对齐的组件树（交互上下文） |
+| 5 | `/sparrow-plan @{slug}` | 团队级 | 制定实施计划，逐页包含 UI 保真验收标准，而非仅任务清单 |
+| 6 | `/sparrow-apply @{slug}` | 团队级 | 生成 DDD 结构化代码（后端）或前端 + BFF 代码（交互上下文），强制执行原型契约与 `fidelity_report.md` |
+| 7 | `/sparrow-verify @{slug}` | 团队级 | 对照 spec.md、api.md、tech.md、model.md 与 UI 契约（DOM + 截图）验证实现 |
 | 8 | `/sparrow-archive` | 产品级 | 收束全部 slug 的交付规格（不含源代码）并 promote 至 `master/` 做版本管理 |
 
 **过程工作流运行规则：**
@@ -245,7 +248,8 @@ sparrow update
 - 未达问题空间复杂度阈值（Problem-space Complexity Threshold）：`requirement/business/{sd-slug}/subdomain.md` 与 `{sd-slug}/business-services.md`（不写场景与能力文件）
 - 达到该阈值：`requirement/business/{sd-slug}/{c-slug}/{s-slug}/`（`subdomain.md`、`capability.md`、`scenario.md`、合并的 `business-services.md`；服务验收用中文句式）。数字只写在需求 harness。
 - `requirement/quality/quality.md` — 系统质量属性（性能、安全、高可用等）
-- `requirement/ui/` — \[可选\] UI 规格（操作流程 ← EBP）、设计令牌、组件库与 HTML 原型
+- `requirement/ui/` — \[可选\] UI 规格（操作流程 ← EBP）、设计令牌、组件库与带标注的 HTML 原型
+- `requirement/ui/ui-contract.yaml` — \[可选\] 由原型生成的机器可校验契约：页面区域、操作、CTA 位置、stepper 与原型哈希
 
 **Grill Me** 按需求结构 V 模型推进：利益相关者、价值流、端到端业务流程、业务服务，再自底向上归纳，并做端到端覆盖；可选 UI 将端到端业务流程转为操作流程。**增量**模式时对照 `master/requirement/` 做增量；change 内规格**不写** `<!-- version -->` 元数据块。
 
@@ -255,7 +259,8 @@ sparrow update
 **输出**（change 工作区）：
 - `architecture/bounded-contexts.md` — 子领域→限界上下文映射与上下文映射（不再单独产出「业务架构」文档）
 - `design/{slug}/spec.md` — 业务服务薄投影 + Properties（回链 `business-services.md#BS-{id}`）
-- `architecture/frontend.md` — \[若有 UI\] 交互上下文、BFF、API 契约绑定表
+- `architecture/frontend.md` — \[若有 UI\] 交互上下文、BFF、API 契约绑定表与原型 → 组件映射摘要
+- `design/{ui-slug}/ui-map.md` — \[若有 UI\] 由 `ui-contract.yaml` 推导的区域 → 组件映射
 
 **若存在 UI 需求**，生成前端架构与绑定表，使限界上下文与交互上下文后续 design/model/plan/apply 可并行、无互读依赖。限界上下文拓扑变更须在 **archive** 前经用户确认（见步骤 8）。
 
@@ -264,19 +269,21 @@ sparrow update
 **输入**：`design/{slug}/spec.md` + 架构文档  
 **输出**：`design/{slug}/api.md`、`design/{slug}/tech.md`
 
-**后端限界上下文**：技术栈与 REST/gRPC 等选型。**交互上下文**：BFF 与 ViewModel 接口；不读取限界上下文的 api.md，契约由 `frontend.md` 绑定表保证。
+**后端限界上下文**：技术栈与 REST/gRPC 等选型。**交互上下文**：BFF 与 ViewModel 接口；不读取限界上下文的 api.md，契约由 `frontend.md` 绑定表保证。若存在 UI 契约，`tech.md` 必须记录保真工具、固定视口、DOM 断言与截图归档路径。
 
 ### 步骤 4：sparrow-model（团队级，按上下文）
 
 **输入**：`spec.md` + `api.md` + `tech.md`  
 **输出**：`design/{slug}/model.md`
 
-**后端限界上下文**：静态类图 + 动态时序 + 集成。**交互上下文**：ViewModel 与组件树/数据流模型。
+**后端限界上下文**：静态类图 + 动态时序 + 集成。**交互上下文**：ViewModel 与组件树/数据流模型。组件树必须使用契约的区域 ID，并保留全部 required 区域。
 
 ### 步骤 5：sparrow-plan（团队级，按上下文）
 
 **输入**：`spec.md` + `api.md` + `tech.md` + `model.md`  
 **输出**：`design/{slug}/plan.md`（**仅存在于 change 工作区**，不 promote 到 master）
+
+**交互上下文**：每个页面任务自带保真验收块——required 区域、CTA/stepper 位置、DOM 用例、截图与 `fidelity_report.md`；计划末尾有全页面保真验收任务。
 
 **后端限界上下文**：按 DDD 层组织任务。**棕地**（`development-mode=brownfield`）：用户选择 **solidify**（仅测试计划）或 **refactor**（测试 + 重构计划）。
 
@@ -288,14 +295,14 @@ sparrow update
 - `integration-tests/{slug}/`
 - `change/.../design/{slug}/code_review.md`
 
-**交互上下文**：`frontend/features/`、`edge/bff/`。
+**交互上下文**：`frontend/features/`、`edge/bff/`，以及 `design/{slug}/fidelity_report.md`（区域覆盖率、DOM 用例结果、截图与偏差）。apply 不得把结构不同的原型压缩成通用骨架。
 
 ### 步骤 7：sparrow-verify（团队级，按上下文）
 
-**输入**：已 apply 的代码 + change 内 `spec.md` / `api.md` / `tech.md` / `model.md`  
+**输入**：已 apply 的代码 + change 内 `spec.md` / `api.md` / `tech.md` / `model.md`；交互上下文另加 `ui-contract.yaml`、`ui-map.md`、`fidelity_report.md`  
 **输出**：`design/{slug}/verify_report.md`
 
-仅在所选 slug 完成 apply 后运行。
+仅在所选 slug 完成 apply 后运行。交互上下文必须实际运行 DOM 保真用例与截图；缺 required 区域、结构塌缩、CTA 错位或画布表格化均为 P1（核心画布缺失可判 P0）。
 
 ### 步骤 8：sparrow-archive（产品级）
 
@@ -325,17 +332,18 @@ requirement/business/{sd-slug}/{c-slug}/capability.md          # 达到该阈值
 requirement/business/{sd-slug}/{c-slug}/{s-slug}/scenario.md
 requirement/business/{sd-slug}/{c-slug}/{s-slug}/business-services.md
 requirement/quality/quality.md
-requirement/ui/                    # 可选
+requirement/ui/                    # 可选；有 UI 时含 ui-contract.yaml
 architecture/bounded-contexts.md
 architecture/frontend.md           # 可选
 architecture/api.md                # 项目级 API 总目录（sparrow-design 维护）
 design/{slug}/spec.md              # 业务服务薄投影 + Properties
 design/{slug}/api.md | tech.md | model.md
+design/{ui-slug}/ui-map.md         # 可选；区域 → 组件映射
 ```
 
 未达问题空间复杂度阈值时只保留子领域与 `business-services.md`。达到该阈值时使用完整四层路径。数字只写在需求 harness。
 
-**仅 change 工作区额外包含**：`design/{slug}/plan.md`、`code_review.md`、`verify_report.md`、`proposal.md`。
+**仅 change 工作区额外包含**：`design/{slug}/plan.md`、`code_review.md`、`verify_report.md`、`fidelity_report.md`、`proposal.md`。
 
 **master 修订历史**（promote 为 append-only；历史条目按 `shared` / `slug` 列出 ADDED / MODIFIED / REMOVED）：
 
@@ -370,7 +378,8 @@ your-project/
 │   │   │       ├── spec.md
 │   │   │       ├── api.md
 │   │   │       ├── tech.md
-│   │   │       └── model.md         # master 不含 plan.md
+│   │   │       ├── model.md         # master 不含 plan.md
+│   │   │       └── ui-map.md        # 有 UI 时存在
 │   ├── change/
 │   │   ├── current/first-ddd/       # 与 master 同构 + plan 等
 │   │   │   ├── proposal.md          # development-mode: greenfield | increment | brownfield
@@ -407,11 +416,11 @@ harness/
 │   │   └── interactive-interaction.md
 │   └── conditional/             # 满足条件时额外加载
 │       └── brownfield.md
-├── requirement/requirements.md
-├── arch/…
-├── design/…
-├── model/…
-└── apply/implementation.md
+├── requirement/requirements.md    # 原型标注 + UI 契约纪律
+├── arch/…                         # arch/frontend.md：原型 → 组件映射
+├── design/…                       # design/ui-fidelity.md：DOM/截图保真验证
+├── model/…                        # model/view-modeling.md：区域对齐的组件树
+└── apply/implementation.md         # 阻塞级 UI 契约保真规则
 ```
 
 **按项目类型加载**：
@@ -544,10 +553,10 @@ paths:
    - `SKILL.md` — 触发条件、完成标准、有序步骤、下一 skill；harness 引用在文末
    - `references/` — 按需加载的过程规则（统一语言、Grill Me、revise 门控）
    - `assets/` — 产出物模板（`catalog.md`、`service.md`、`bounded-contexts.md` 等）。改产出结构只改模板，不改 skill
-   - `scripts/` — 机械步骤（例如仅在确认 change-id 后创建工作区）
+   - `scripts/` — 机械步骤（例如仅在确认 change-id 后创建工作区、从带标注原型生成 `ui-contract.yaml`）
 3. 斜杠命令是指向该 skill 目录的短指令（不复制 `references/` 或 `assets/`）。
 4. 各阶段 skill **加载约束资产**（`📐 约束资产（Harness）`）——项目级与全局规则——写在 `SKILL.md` 文末
-5. **AI 助手**读取 skill，按模板填写到 `docs/sparrow/change/current/{change-id}/`
+5. **AI 助手**读取 skill，按模板填写到 `docs/sparrow/change/current/{change-id}/`。有 UI 时，需求 skill 还会生成 `ui-contract.yaml`；apply 与 verify 用 DOM、截图检查强制执行该契约。
 6. 每个 skill **检查前置条件**——若缺失会提示应先运行哪个 skill
 7. 完成后每个 skill **提示下一步**
 

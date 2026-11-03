@@ -39,6 +39,17 @@
   | {field} | {type} | {source} | {规则或"直接映射"} | {含义} |
 \`\`\`
 
+## 组件树与原型区域对齐
+
+> 仅当 `requirement/ui/ui-contract.yaml` 存在时生效。
+
+1. 组件树**必须**使用 `ui-contract.yaml` 与 `design/{ui-slug}/ui-map.md` 中的区域 ID，并逐区域覆盖 `required` 区域。
+2. 组件树层级**必须**保留原型区域顺序与父子关系；区域不得被折叠进通用容器。
+3. 保存 / 确认 / 发布等 `data-cta` 控件**必须**出现在 ui-map 指定的区域组件内。
+4. `data-role="canvas"` 的区域**必须**建模为可视化组件节点，**禁止**用表格组件代替。
+5. `stepper.present=false` 的页面**禁止**在组件树中出现向导组件；`present=true` 时向导节点位置必须与契约一致。
+6. 组件树覆盖不完整或区域 ID 缺失时，**必须**在 model 阶段补齐，不得遗留到 plan / apply。
+
 ## 禁止事项
 
 1. **禁止**在 View Model 中包含业务逻辑或业务规则。

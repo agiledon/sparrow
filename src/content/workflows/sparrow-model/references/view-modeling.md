@@ -48,21 +48,33 @@
 
 #### 步骤2：组件树模型
 
-定义页面组件层级：
+先读 \`requirement/ui/ui-contract.yaml\` 与 \`design/{ui-slug}/ui-map.md\`，再定义页面组件层级。每个节点必须标注对应区域 ID：
 
 \`\`\`markdown
 ## 组件树：{PageName}
 
 {PageComponent}
-├── {ChildComponent1}
-│   ├── {Grandchild1}
-│   └── {Grandchild2}
-└── {ChildComponent2}
+├── {ChildComponent1}  <!-- region: {region-id} -->
+│   ├── {Grandchild1}  <!-- region: {region-id} -->
+│   └── {Grandchild2}  <!-- region: {region-id} -->
+└── {ChildComponent2}  <!-- region: {region-id} -->
+
+### 区域覆盖
+| 区域 ID | 组件 | 是否 required | 覆盖 |
+|---------|------|---------------|------|
+| {region-id} | {Component} | 是 | ✅ |
 
 ### 组件职责
 - **{PageComponent}**：{职责描述}
 - **{ChildComponent1}**：{职责描述}
 \`\`\`
+
+规则：
+
+1. 组件树**必须**保留原型区域的顺序与父子关系，**禁止**把多个结构不同的区域折叠成一个通用容器。
+2. 保存 / 确认 / 发布按钮**必须**挂在 ui-map 指定的区域组件下。
+3. `data-role="canvas"` 的区域**必须**是可视化组件节点。
+4. 覆盖表中出现 ❌ 时，先补齐组件树，禁止进入下一步。
 
 #### 步骤3：数据流模型
 

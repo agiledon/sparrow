@@ -14,12 +14,15 @@ English | [简体中文](./README.zh-CN.md)
 
 Sparrow transforms raw business requirements into production-ready code through a structured DDD process. Sparrow’s **core workflows** (every workflow skill defined in the schema and installed by `sparrow init`) comprise **process workflows** — the sequential eight-step pipeline — and **supporting workflows** — auxiliary commands like harness and reconcile that assist the pipeline at any time. It introduces the concept of **Interaction Context** — a first-class architecture concept parallel to Bounded Contexts that handles all frontend UI and BFF aggregation. Both backend bounded contexts and the Interaction Context share the same standardized `design → model → plan → apply` workflow, yet remain completely orthogonal — no mutual dependencies, capable of parallel execution.
 
+UI work is governed by a **machine-checkable prototype contract**. Annotated HTML regions become `ui-contract.yaml`; architecture maps each region to a component; plan, apply, and verify use the same contract plus DOM/screenshot regression to block collapsed layouts, misplaced save buttons, and table-based canvases.
+
 > 📜 Version history and highlights: see the [CHANGELOG](./CHANGELOG.md) and [GitHub Releases](https://github.com/agiledon/sparrow/releases).
 
 ## Why Sparrow?
 
 - **No lock-in**: Works with Claude Code, OpenCode, Cursor, and Pi out of the box. Uses each tool's native AI — no CrewAI, LangChain, or other agent frameworks.
 - **Spec-driven**: Every step produces concrete, version-controlled Markdown artifacts. You always know what was decided and why.
+- **Fidelity-enforced UI**: Annotated prototypes become a machine-checkable contract; apply and verify use DOM and screenshot regression so pages keep the prototype's layout, save-button placement, and canvases.
 - **DDD-native**: Follows Domain-Driven Design principles end-to-end: business services → subdomains → bounded contexts → domain models → code.
 - **Multi-language**: Supports Java, Python, Node.js/TypeScript, Go, Rust, and C++. Each bounded context can use a different tech stack.
 - **Incremental & conversational**: Pause at any step, refine artifacts through dialog, then continue. Each skill reads the latest output from the previous step.
@@ -56,13 +59,13 @@ The **process workflow** is Sparrow's main spec-driven DDD pipeline — eight or
 
 | Step | Command | Level | What it does |
 |------|---------|-------|--------------|
-| 1 | `/sparrow-requirement` | Product | V-model exploration (stakeholders → value stream → end-to-end business process → business service, then bottom-up induction, via Grill Me) + quality docs + [optional] UI operation flows from end-to-end business processes |
-| 2 | `/sparrow-architecture` | Product | Map subdomains to bounded contexts (1:1 then adjust) + thin spec slices with Properties + [if UI] frontend / Interaction Context |
-| 3 | `/sparrow-design @{slug}` | Team | Define API contracts and tech stack for a bounded context or Interaction Context |
-| 4 | `/sparrow-model @{slug}` | Team | Domain modeling (backend bounded context) or ViewModel + component modeling (Interaction Context) |
-| 5 | `/sparrow-plan @{slug}` | Team | Devise implementation plan with task checklist |
-| 6 | `/sparrow-apply @{slug}` | Team | Generate DDD-structured code (backend) or frontend + BFF code (Interaction Context) |
-| 7 | `/sparrow-verify @{slug}` | Team | Verify code implementation against spec.md, api.md, tech.md, and model.md |
+| 1 | `/sparrow-requirement` | Product | V-model exploration (stakeholders → value stream → end-to-end business process → business service, then bottom-up induction, via Grill Me) + quality docs + [optional] UI operation flows and annotated HTML prototypes → `ui-contract.yaml` |
+| 2 | `/sparrow-architecture` | Product | Map subdomains to bounded contexts (1:1 then adjust) + thin spec slices with Properties + [if UI] frontend / Interaction Context + prototype-to-component map |
+| 3 | `/sparrow-design @{slug}` | Team | Define API contracts and tech stack; Interaction Context also records the UI fidelity verification tool and fixed viewports |
+| 4 | `/sparrow-model @{slug}` | Team | Domain modeling (backend bounded context) or ViewModel + prototype-region-aligned component tree (Interaction Context) |
+| 5 | `/sparrow-plan @{slug}` | Team | Devise implementation plan with per-page UI fidelity acceptance, not just a task checklist |
+| 6 | `/sparrow-apply @{slug}` | Team | Generate DDD-structured code (backend) or frontend + BFF code (Interaction Context), enforcing the prototype contract and `fidelity_report.md` |
+| 7 | `/sparrow-verify @{slug}` | Team | Verify code against spec.md, api.md, tech.md, model.md, and the UI contract (DOM + screenshots) |
 | 8 | `/sparrow-archive` | Product | Collect all slugs' delivery specs (not source code) and promote into `master/` for versioning |
 
 **How process workflows run:**
@@ -245,7 +248,8 @@ Detailed inputs, outputs, and behavior for each step in the [process workflows](
 - Below the problem-space complexity threshold: `requirement/business/{sd-slug}/subdomain.md` and `{sd-slug}/business-services.md` (no scenario or capability files)
 - At or above that threshold: `requirement/business/{sd-slug}/{c-slug}/{s-slug}/` (`subdomain.md`, `capability.md`, `scenario.md`, merged `business-services.md`; Chinese acceptance sentences on services)
 - `requirement/quality/quality.md` — quality attributes (performance, security, availability, etc.)
-- `requirement/ui/` — \[optional\] UI specs (operation flows ← EBP), design tokens, components, HTML prototypes
+- `requirement/ui/` — \[optional\] UI specs (operation flows ← EBP), design tokens, components, annotated HTML prototypes
+- `requirement/ui/ui-contract.yaml` — \[optional\] machine-checkable page regions, actions, CTA placement, stepper, and prototype hashes generated from the prototypes
 
 **Grill Me** follows the requirement V-model: stakeholders, value stream, end-to-end business process, and business service, then bottom-up induction. Optional UI converts those processes into end-to-end operation flows. For **increment**, diff against `master/requirement/`. No `<!-- version -->` metadata blocks in the change workspace.
 
@@ -255,7 +259,8 @@ Detailed inputs, outputs, and behavior for each step in the [process workflows](
 **Output** (change workspace):
 - `architecture/bounded-contexts.md` — subdomain-to-bounded-context map, context map (no separate “business architecture” doc)
 - `design/{slug}/spec.md` — thin business-service projection + Properties (links back to `business-services.md#BS-{id}`)
-- `architecture/frontend.md` — \[if UI\] Interaction Context, BFF, API binding tables
+- `architecture/frontend.md` — \[if UI\] Interaction Context, BFF, API binding tables, prototype-to-component summary
+- `design/{ui-slug}/ui-map.md` — \[if UI\] region-to-component map derived from `ui-contract.yaml`
 
 With UI, generates binding tables so bounded-context and Interaction Context pipelines stay orthogonal. Bounded-context topology changes require user confirmation before **archive** (see Step 8).
 
@@ -264,19 +269,21 @@ With UI, generates binding tables so bounded-context and Interaction Context pip
 **Input**: `design/{slug}/spec.md` + architecture docs  
 **Output**: `design/{slug}/api.md`, `design/{slug}/tech.md` (per-slug contracts)
 
-Also maintains the project-level catalog at `architecture/api.md` under the change workspace. Interaction Context design does not read a bounded context's `api.md` — consistency comes from `frontend.md` binding tables.
+Also maintains the project-level catalog at `architecture/api.md` under the change workspace. Interaction Context design does not read a bounded context's `api.md` — consistency comes from `frontend.md` binding tables. When a UI contract exists, `tech.md` must record the fidelity tool, fixed viewports, DOM assertions, and screenshot archive path.
 
 ### Step 4: sparrow-model (Team-level, per context)
 
 **Input**: `spec.md` + `api.md` + `tech.md`  
 **Output**: `design/{slug}/model.md`
 
-Backend bounded contexts: static + dynamic domain modeling. Interaction Context: ViewModel and component/data-flow models.
+Backend bounded contexts: static + dynamic domain modeling. Interaction Context: ViewModel and component/data-flow models. Component trees must use the contract's region IDs and preserve every required region.
 
 ### Step 5: sparrow-plan (Team-level, per context)
 
 **Input**: `spec.md` + `api.md` + `tech.md` + `model.md`  
 **Output**: `design/{slug}/plan.md` (**change workspace only** — not promoted to master)
+
+Interaction Context pages each carry a fidelity acceptance block: required regions, CTA/stepper placement, DOM test, screenshots, and `fidelity_report.md`. The plan ends with a full-page fidelity acceptance task.
 
 For **brownfield** (`development-mode=brownfield`), the user chooses **solidify** (test plan only) or **refactor** (test + refactor plan).
 
@@ -287,14 +294,14 @@ For **brownfield** (`development-mode=brownfield`), the user chooses **solidify*
 - `backend/{slug}/`, `integration-tests/{slug}/`
 - `change/.../design/{slug}/code_review.md`
 
-Interaction Context: `frontend/features/`, `edge/bff/`.
+Interaction Context: `frontend/features/`, `edge/bff/`, plus `design/{slug}/fidelity_report.md` (region coverage, DOM test results, screenshots, deviations). Apply may not collapse distinct prototype layouts into a shared generic skeleton.
 
 ### Step 7: sparrow-verify (Team-level, per context)
 
-**Input**: Applied code + change workspace `spec.md` / `api.md` / `tech.md` / `model.md`  
+**Input**: Applied code + change workspace `spec.md` / `api.md` / `tech.md` / `model.md`; Interaction Context also `ui-contract.yaml`, `ui-map.md`, and `fidelity_report.md`  
 **Output**: `design/{slug}/verify_report.md`
 
-Runs after apply for the selected slug(s).
+Runs after apply for the selected slug(s). Interaction Context verification actually runs the DOM fidelity tests and screenshots; missing required regions, collapsed layouts, misplaced CTAs, or table-based canvases are P1 (a missing core canvas may be P0).
 
 ### Step 8: sparrow-archive (Product-level)
 
@@ -324,17 +331,18 @@ requirement/business/{sd-slug}/{c-slug}/capability.md          # at or above tha
 requirement/business/{sd-slug}/{c-slug}/{s-slug}/scenario.md
 requirement/business/{sd-slug}/{c-slug}/{s-slug}/business-services.md
 requirement/quality/quality.md
-requirement/ui/                    # optional
+requirement/ui/                    # optional; ui-contract.yaml when UI exists
 architecture/bounded-contexts.md
 architecture/frontend.md           # optional
 architecture/api.md                # project-level API catalog (sparrow-design)
 design/{slug}/spec.md              # thin business-service projection + Properties
 design/{slug}/api.md | tech.md | model.md
+design/{ui-slug}/ui-map.md         # optional; region → component map
 ```
 
 Below the problem-space complexity threshold, keep only the subdomain and `business-services.md`. At or above that threshold, use the full four-layer paths. The numeric threshold is defined once in the requirement harness.
 
-**Change workspace only**: `design/{slug}/plan.md`, `code_review.md`, `verify_report.md`, `proposal.md`.
+**Change workspace only**: `design/{slug}/plan.md`, `code_review.md`, `verify_report.md`, `fidelity_report.md`, `proposal.md`.
 
 **Master revision history** (promote is append-only; history entries list ADDED / MODIFIED / REMOVED grouped by `shared` or `slug`):
 
@@ -358,7 +366,7 @@ your-project/
 │   │   │   ├── bounded-contexts.md, frontend.md
 │   │   │   ├── api.md               # project-level API catalog
 │   │   │   └── bc-revision-history.md
-│   │   └── design/ … + revision-history.md
+│   │   └── design/ … + revision-history.md  # includes {ui-slug}/ui-map.md when UI exists
 │   ├── change/current/{change-id}/  # same as master + plan, proposal, etc.
 │   ├── change/archive/…
 │   └── harness/
@@ -392,11 +400,11 @@ harness/
 │   │   └── interactive-interaction.md
 │   └── conditional/
 │       └── brownfield.md
-├── requirement/requirements.md
-├── arch/…
-├── design/…
-├── model/…
-└── apply/implementation.md
+├── requirement/requirements.md    # prototype annotation + UI contract discipline
+├── arch/…                         # arch/frontend.md: prototype → component mapping
+├── design/…                       # design/ui-fidelity.md: DOM/screenshot verification
+├── model/…                        # model/view-modeling.md: region-aligned component tree
+└── apply/implementation.md         # blocking UI contract fidelity rules
 ```
 
 **Load by `development-mode`** (in `proposal.md`):
@@ -529,10 +537,10 @@ Each language has its own DDD directory layout, coding standards, and anti-patte
    - `SKILL.md` — trigger description, completion criteria, ordered steps, next skill; harness refs last
    - `references/` — process rules loaded on demand (shared language, Grill Me, revise gates)
    - `assets/` — output document templates (`catalog.md`, `service.md`, `bounded-contexts.md`, …). Change artifact structure here, not in the skill
-   - `scripts/` — mechanical steps (e.g. create a change workspace only after change-id confirmation)
+   - `scripts/` — mechanical steps (e.g. create a change workspace only after change-id confirmation, generate `ui-contract.yaml` from annotated prototypes)
 3. Slash commands are short pointers to that skill directory (they do not duplicate `references/` or `assets/`).
 4. Each stage skill **loads its constraint assets** (`📐 约束资产（Harness）`) — project-level and global rules — at the end of `SKILL.md`
-5. The **AI assistant** reads the skill and fills the templates into `docs/sparrow/change/current/{change-id}/`
+5. The **AI assistant** reads the skill and fills the templates into `docs/sparrow/change/current/{change-id}/`. When UI exists, the requirement skill also generates `ui-contract.yaml`; apply and verify enforce it with DOM and screenshot checks.
 6. Each skill **checks prerequisites** — if something is missing, it tells you which skill to run first
 7. After completing, each skill **hints at the next step**
 

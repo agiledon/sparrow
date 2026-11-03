@@ -21,7 +21,7 @@
       "id": "requirement",
       "skillId": "sparrow-requirement",
       "name": "Sparrow Requirement",
-      "description": "Use when gathering or revising product requirements, partitioning subdomains/capabilities/scenarios, identifying business services along end-to-end processes, or exploring optional UI specs.",
+      "description": "Use when gathering or revising product requirements, partitioning subdomains/capabilities/scenarios, identifying business services along end-to-end processes, exploring optional UI specs, annotating prototypes, or generating a UI contract.",
       "phase": "product",
       "order": 1,
       "nextSkill": "sparrow-architecture",
@@ -105,10 +105,16 @@
           "asset": "prototype-index.html",
           "dest": "requirement/ui/prototypes/index.html",
           "optional": true
+        },
+        {
+          "asset": "ui-contract.yaml",
+          "dest": "requirement/ui/ui-contract.yaml",
+          "optional": true
         }
       ],
       "scripts": [
         "ensure-change-workspace.mjs",
+        "build-ui-contract.mjs",
         "sparrow-state.mjs"
       ],
       "cliCommands": [
@@ -123,7 +129,7 @@
       "id": "architecture",
       "skillId": "sparrow-architecture",
       "name": "Sparrow Architecture",
-      "description": "Use when mapping subdomains to bounded contexts, defining context maps, slicing business services into design specs with properties, or interaction-context frontend architecture.",
+      "description": "Use when mapping subdomains to bounded contexts, defining context maps, slicing business services into design specs with properties, interaction-context frontend architecture, or mapping prototype regions to components.",
       "phase": "product",
       "order": 2,
       "nextSkill": "sparrow-design",
@@ -175,6 +181,11 @@
           "asset": "spec-interaction.md",
           "dest": "design/{ui-slug}/spec.md",
           "optional": true
+        },
+        {
+          "asset": "ui-map.md",
+          "dest": "design/{ui-slug}/ui-map.md",
+          "optional": true
         }
       ],
       "scripts": [
@@ -195,7 +206,8 @@
       "workflowBlock": "sparrow-design.md",
       "scope": "slug",
       "harness": [
-        "design/api-design.md"
+        "design/api-design.md",
+        "design/ui-fidelity.md"
       ],
       "requires": [
         "architecture"
@@ -248,7 +260,7 @@
       "id": "model",
       "skillId": "sparrow-model",
       "name": "Sparrow Model",
-      "description": "Use when extracting the domain model or view-model for a bounded context or interaction context.",
+      "description": "Use when extracting the domain model or view-model for a bounded context or interaction context, including prototype-region-aligned component trees.",
       "phase": "team",
       "order": 4,
       "nextSkill": "sparrow-plan",
@@ -300,7 +312,7 @@
       "id": "plan",
       "skillId": "sparrow-plan",
       "name": "Sparrow Plan",
-      "description": "Use when writing an implementation plan from spec, API, tech stack, and domain model.",
+      "description": "Use when writing an implementation plan from spec, API, tech stack, domain model, and UI contract fidelity acceptance.",
       "phase": "team",
       "order": 5,
       "nextSkill": "sparrow-apply",
@@ -348,7 +360,7 @@
       "id": "apply",
       "skillId": "sparrow-apply",
       "name": "Sparrow Apply",
-      "description": "Use when executing the implementation plan and generating DDD-structured code for a slug.",
+      "description": "Use when executing the implementation plan and generating DDD-structured code for a slug, including prototype-fidelity enforcement.",
       "phase": "team",
       "order": 6,
       "nextSkill": "sparrow-verify",
@@ -373,7 +385,8 @@
       ],
       "references": [
         "apply-rules.md",
-        "interaction-apply.md"
+        "interaction-apply.md",
+        "prototype-fidelity.md"
       ],
       "outputs": [
         {
@@ -383,6 +396,11 @@
         {
           "asset": "code_review.md",
           "dest": "design/{slug}/code_review.md"
+        },
+        {
+          "asset": "fidelity_report.md",
+          "dest": "design/{slug}/fidelity_report.md",
+          "optional": true
         }
       ],
       "scripts": [
@@ -393,7 +411,7 @@
       "id": "verify",
       "skillId": "sparrow-verify",
       "name": "Sparrow Verify",
-      "description": "Use when verifying bounded-context code against spec.md, api.md, tech.md, and model.md.",
+      "description": "Use when verifying bounded-context code against spec.md, api.md, tech.md, model.md, and UI contract fidelity.",
       "phase": "team",
       "order": 7,
       "nextSkill": "sparrow-archive",
