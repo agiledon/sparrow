@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-01
+stage: apply
+category: plan-evidence
+axes:
+  - correctness
+  - consistency
+claim: 仅当挂接的 probe 为绿时 checklist 可为 [x]。
+probe:
+  kind: command
+  spec: |
+    file: design/{slug}/plan.md
+    require: evidence-probes-green
+  replay: sparrow-probe APP-01
+upstream:
+  - PLN-02
+severity: ERROR

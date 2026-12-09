@@ -7,7 +7,8 @@
     "always": [
       "constitution.md",
       "common/always/interactive-interaction.md",
-      "common/always/document-language.md"
+      "common/always/document-language.md",
+      "common/always/evidence-severity.md"
     ],
     "conditional": [
       {
@@ -32,7 +33,8 @@
       "harness": [
         "requirement/requirements.md",
         "requirement/ingest-cli.md",
-        "requirement/subdomains.md"
+        "requirement/subdomains.md",
+        "requirement/evidence.md"
       ],
       "requires": [],
       "share": [
@@ -110,6 +112,16 @@
           "asset": "ui-contract.yaml",
           "dest": "requirement/ui/ui-contract.yaml",
           "optional": true
+        },
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/requirement/findings.yaml",
+          "optional": true
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/requirement/audit.yaml",
+          "optional": true
         }
       ],
       "scripts": [
@@ -140,7 +152,8 @@
       "harness": [
         "arch/bounded-contexts.md",
         "arch/spec-slice.md",
-        "arch/frontend.md"
+        "arch/frontend.md",
+        "arch/evidence.md"
       ],
       "requires": [
         "requirement"
@@ -186,6 +199,16 @@
           "asset": "ui-map.md",
           "dest": "design/{ui-slug}/ui-map.md",
           "optional": true
+        },
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/architecture/findings.yaml",
+          "optional": true
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/architecture/audit.yaml",
+          "optional": true
         }
       ],
       "scripts": [
@@ -207,7 +230,8 @@
       "scope": "slug",
       "harness": [
         "design/api-design.md",
-        "design/ui-fidelity.md"
+        "design/ui-fidelity.md",
+        "design/evidence.md"
       ],
       "requires": [
         "architecture"
@@ -250,6 +274,16 @@
         {
           "asset": "architecture-api.md",
           "dest": "architecture/api.md"
+        },
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/{slug}/design/findings.yaml",
+          "optional": true
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/{slug}/design/audit.yaml",
+          "optional": true
         }
       ],
       "scripts": [
@@ -272,7 +306,8 @@
       "harness": [
         "model/architecture.md",
         "model/domain-modeling.md",
-        "model/view-modeling.md"
+        "model/view-modeling.md",
+        "model/evidence.md"
       ],
       "requires": [
         "design"
@@ -302,6 +337,16 @@
           "asset": "model-interaction.md",
           "dest": "design/{slug}/model.md",
           "optional": true
+        },
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/{slug}/model/findings.yaml",
+          "optional": true
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/{slug}/model/audit.yaml",
+          "optional": true
         }
       ],
       "scripts": [
@@ -321,7 +366,9 @@
       "template": "sparrow-plan/SKILL.md",
       "workflowBlock": "sparrow-plan.md",
       "scope": "slug",
-      "harness": [],
+      "harness": [
+        "plan/evidence.md"
+      ],
       "requires": [
         "model"
       ],
@@ -350,6 +397,16 @@
           "asset": "plan-interaction.md",
           "dest": "design/{slug}/plan.md",
           "optional": true
+        },
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/{slug}/plan/findings.yaml",
+          "optional": true
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/{slug}/plan/audit.yaml",
+          "optional": true
         }
       ],
       "scripts": [
@@ -370,7 +427,8 @@
       "workflowBlock": "sparrow-apply.md",
       "scope": "slug",
       "harness": [
-        "apply/implementation.md"
+        "apply/implementation.md",
+        "apply/evidence.md"
       ],
       "requires": [
         "plan"
@@ -401,6 +459,16 @@
           "asset": "fidelity_report.md",
           "dest": "design/{slug}/fidelity_report.md",
           "optional": true
+        },
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/{slug}/apply/findings.yaml",
+          "optional": true
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/{slug}/apply/audit.yaml",
+          "optional": true
         }
       ],
       "scripts": [
@@ -411,7 +479,7 @@
       "id": "verify",
       "skillId": "sparrow-verify",
       "name": "Sparrow Verify",
-      "description": "Use when verifying bounded-context code against spec.md, api.md, tech.md, model.md, and UI contract fidelity.",
+      "description": "Use when replaying registered evidence probes for a slug and recording a product-level integration check.",
       "phase": "team",
       "order": 7,
       "nextSkill": "sparrow-archive",
@@ -421,7 +489,7 @@
       "workflowBlock": "sparrow-verify.md",
       "scope": "slug",
       "harness": [
-        "apply/implementation.md"
+        "verify/replay.md"
       ],
       "requires": [
         "apply"
@@ -442,10 +510,21 @@
         {
           "asset": "verify_report.md",
           "dest": "design/{slug}/verify_report.md"
+        },
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/{slug}/verify/findings.yaml",
+          "optional": true
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/{slug}/verify/audit.yaml",
+          "optional": true
         }
       ],
       "scripts": [
-        "sparrow-state.mjs"
+        "sparrow-state.mjs",
+        "sparrow-probe.mjs"
       ]
     },
     {
@@ -460,7 +539,9 @@
       "category": "DDD",
       "template": "sparrow-archive/SKILL.md",
       "workflowBlock": "sparrow-archive.md",
-      "harness": [],
+      "harness": [
+        "archive/evidence.md"
+      ],
       "requires": [
         "verify"
       ],
@@ -500,6 +581,16 @@
         {
           "asset": "bc-revision-history-entry.md",
           "dest": "docs/sparrow/master/architecture/bc-revision-history.md",
+          "optional": true
+        },
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/archive/findings.yaml",
+          "optional": true
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/archive/audit.yaml",
           "optional": true
         }
       ],
@@ -544,6 +635,48 @@
         "ubiquitous-language.md",
         "version-metadata.md",
         "project-md-update.md"
+      ]
+    },
+    {
+      "id": "supporting-audit",
+      "skillId": "sparrow-supporting-audit",
+      "name": "Sparrow Audit",
+      "description": "Use after writing a process-workflow artifact to run the stage evidence catalog, record findings, and produce audit.yaml. Same skill and files on every installed Agentic Coding Tool.",
+      "phase": "product",
+      "order": 103,
+      "nextSkill": null,
+      "kind": "supporting",
+      "category": "DDD",
+      "template": "sparrow-supporting-audit/SKILL.md",
+      "workflowBlock": null,
+      "harness": [
+        "common/always/evidence-severity.md"
+      ],
+      "requires": [],
+      "share": [
+        "ubiquitous-language.md",
+        "evidence-templates.md"
+      ],
+      "outputs": [
+        {
+          "asset": "findings.yaml",
+          "dest": "evidence/{stage}/findings.yaml"
+        },
+        {
+          "asset": "audit.yaml",
+          "dest": "evidence/{stage}/audit.yaml"
+        }
+      ],
+      "scripts": [
+        "sparrow-probe.mjs",
+        "sparrow-state.mjs"
+      ],
+      "cliCommands": [
+        {
+          "id": "probe",
+          "usage": "sparrow probe <id> [--slug <slug>] [--change-id <id>]",
+          "note": "Mechanical evidence probe. Same exit codes as skill-local sparrow-probe.mjs. Do not wrap in skill scripts."
+        }
       ]
     }
   ]

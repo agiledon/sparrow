@@ -17,6 +17,7 @@
 |------|------|------|
 | always | `common/always/interactive-interaction.md` | 互动式交互纪律（逐题确认） |
 | always | `common/always/document-language.md` | 文档交付物语言（`sparrow-config.json` 的 `lang`） |
+| always | `common/always/evidence-severity.md` | 证据级别序、禁止无依据降档、`verify.blockAt` |
 | conditional | `common/conditional/brownfield.md` | 当 `.sparrow/sparrow-state.json` 的 `development-mode` 为 `brownfield` |
 
 目录约定见 `common/README.md`。新增跨阶段纪律：放入 `common/always/` 或 `common/conditional/`，更新 `schema.yaml` 的 `globalHarness` 与本表（**仅指针**）。
@@ -27,14 +28,22 @@
 |------|------|---------------------------|------|
 | 需求 | sparrow-requirement | requirement/requirements.md | 分层需求、EBP 覆盖、业务服务（Business Service，EARS）、UI 操作流程 |
 | 需求 | sparrow-requirement | requirement/subdomains.md | 子领域（Subdomain）划分（问题空间） |
+| 需求 | sparrow-requirement | requirement/evidence.md | 需求阶段证据 MUST（与审计/verify 同 claim） |
 | 限界上下文（Bounded Context） | sparrow-architecture | arch/bounded-contexts.md | 子领域→限界上下文映射与上下文通信 |
 | 规格切片 | sparrow-architecture | arch/spec-slice.md | 业务服务薄投影与 Property |
 | 前端架构（可选） | sparrow-architecture（前端） | arch/frontend.md | 交互上下文 |
+| 架构 | sparrow-architecture | arch/evidence.md | 架构阶段证据 MUST |
 | API 设计 | sparrow-design | design/api-design.md | 服务契约与 API |
+| 设计 | sparrow-design | design/evidence.md | 设计阶段证据 MUST |
 | 领域建模 | sparrow-model | model/architecture.md | DDD 四层与角色构造型 |
 | 领域建模 | sparrow-model | model/domain-modeling.md | 静态/动态建模与 OOP |
 | 领域建模 | sparrow-model | model/view-modeling.md | View Model（有 UI 时） |
-| 代码实现 | sparrow-apply / verify | apply/implementation.md | 代码生成与封装 |
+| 建模 | sparrow-model | model/evidence.md | 建模阶段证据 MUST |
+| 计划 | sparrow-plan | plan/evidence.md | 计划阶段证据 MUST |
+| 代码实现 | sparrow-apply | apply/implementation.md | 代码生成与封装 |
+| 实现 | sparrow-apply | apply/evidence.md | 实现阶段证据 MUST |
+| 验证 | sparrow-verify | verify/replay.md | 事后重放已登记证据 |
+| 归档 | sparrow-archive | archive/evidence.md | 归档阶段证据 MUST |
 
 ## 通用纪律（指针）
 

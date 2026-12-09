@@ -2,43 +2,35 @@
 
 > 生成时间：{ISO_8601}
 > 生成者：sparrow-verify
-> 验证范围：完整性 / 正确性 / 一致性
+> blockAt：{verify.blockAt}
 
 ## 摘要
 
-- 通过项：N
-- P0：N | P1：N | P2：N | P3：N
+- 阻断（severity >= blockAt）：N
+- openBlocking：[]
+- recorded（低于阈值已入账）：N
+- resolved：N
 
-## 问题清单
+## 完整性
 
-### P0 阻塞
+### FATAL
 
-- [ ] {问题描述} — **建议**：{解决方案}
+- [ ] {findingId} {evidenceId} — {message}
 
-### P1 严重
+### ERROR
 
-- [ ] {问题描述} — **建议**：{解决方案}
+- [ ] {findingId} {evidenceId} — {message}
 
-### P2 一般
+## 一致性
 
-- [ ] {问题描述} — **建议**：{解决方案}
+### FATAL / ERROR / WARN / INFO
 
-### P3 建议
+- [ ] {findingId} {evidenceId} — {message}
 
-- [ ] {问题描述} — **建议**：{解决方案}
+## 正确性
 
-## UI 保真核对（仅交互上下文）
+### FATAL / ERROR / WARN / INFO
 
-> 对照 `requirement/ui/ui-contract.yaml`、`design/{slug}/ui-map.md`、`design/{slug}/fidelity_report.md`；必须实际运行保真用例。
+- [ ] {findingId} {evidenceId} — {message}
 
-| 页面 | required 区域 | 已实现 | 区域顺序 | CTA 位置 | stepper | DOM 用例 | 截图 | 结论 |
-|------|---------------|--------|---------|---------|---------|---------|------|------|
-| | | | | | | | | |
-
-- 缺区域 / 结构不一致 / CTA 或 stepper 位置错误：P1（核心画布缺失可判 P0）
-- 保真用例未实现或未运行：P1
-- 颜色 / 间距偏差：P2
-
-## 通过项摘要
-
-- {通过项}
+DEBUG 级发现默认不写入正文，保留在 `evidence/{slug}/verify/findings.yaml`。

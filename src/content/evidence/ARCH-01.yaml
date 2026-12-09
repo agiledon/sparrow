@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-01
+stage: architecture
+category: bounded-context-topology
+axes:
+  - completeness
+  - consistency
+claim: 每个子领域在映射表有且仅有一行初始 BC。
+probe:
+  kind: set-equal
+  spec: |
+    left: subdomain.slugs
+    right: bounded-contexts.initial-slugs
+  replay: sparrow-probe ARCH-01
+upstream:
+  - REQ-01
+severity: FATAL

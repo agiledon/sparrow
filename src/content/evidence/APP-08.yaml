@@ -1,0 +1,18 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-08
+stage: apply
+category: persistence-mapping
+axes:
+  - completeness
+  - correctness
+claim: 迁移版本递增；映射字段 round-trip 为绿。
+probe:
+  kind: command
+  spec: |
+    migrations: increasing-versions
+    tests: persistence-round-trip
+  replay: sparrow-probe APP-08
+upstream:
+  - MOD-09
+  - PLN-04
+severity: ERROR

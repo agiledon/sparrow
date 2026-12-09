@@ -1,0 +1,18 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-07
+stage: design
+category: contract-binding
+axes:
+  - completeness
+  - consistency
+claim: required 调用的对端已有 provided，或明确「待设计」且不得标完成。
+probe:
+  kind: set-subset
+  spec: |
+    left: design/{slug}/api.md#required-paths
+    right: architecture/api.md#provided
+    allowPending: true
+  replay: sparrow-probe DES-07
+upstream:
+  - DES-04
+severity: ERROR

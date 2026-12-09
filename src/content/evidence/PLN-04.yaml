@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: PLN-04
+stage: plan
+category: persistence-mapping
+axes:
+  - completeness
+  - consistency
+claim: 基础设施任务写明库名/schema/迁移工具，且工具属于 tech.md。
+probe:
+  kind: regex
+  spec: |
+    file: design/{slug}/plan.md
+    patterns:
+      - schema
+      - 迁移
+  replay: sparrow-probe PLN-04
+upstream:
+  - MOD-09
+  - PLN-03
+severity: ERROR

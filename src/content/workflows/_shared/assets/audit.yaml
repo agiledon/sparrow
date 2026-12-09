@@ -1,0 +1,9 @@
+# Template C — stage audit summary. Written by sparrow-supporting-audit only.
+stage: requirement
+blockAt: ERROR
+catalogIds: []
+ranIds: []
+openBlocking: []
+ledgered: []
+resolved: []
+unrecorded: []

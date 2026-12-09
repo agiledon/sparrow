@@ -13,6 +13,7 @@ import {
   type SparrowProjectState,
 } from './project-state-types.js';
 import { loadProjectState, saveProjectState } from './project-state-io.js';
+import { checkDoneGate } from './audit-gate.js';
 
 export interface ArchiveSlugStatus {
   slug: string;
@@ -40,8 +41,15 @@ function listDesignSlugs(projectRoot: string, changeId: string): string[] {
     .sort();
 }
 
-export function isSlugArchiveReady(ctx: PipelineContextState | undefined): boolean {
-  return ctx?.['current-step'] === 'verify' && ctx?.status === 'done';
+export function isSlugArchiveReady(
+  ctx: PipelineContextState | undefined,
+  options?: { projectRoot?: string; slug?: string },
+): boolean {
+  if (ctx?.['current-step'] !== 'verify' || ctx?.status !== 'done') return false;
+  if (!options?.projectRoot || !options.slug) return true;
+  const applyGate = checkDoneGate(options.projectRoot, { stage: 'apply', slug: options.slug });
+  const verifyGate = checkDoneGate(options.projectRoot, { stage: 'verify', slug: options.slug });
+  return applyGate.ok && verifyGate.ok;
 }
 
 /**
@@ -63,7 +71,7 @@ export function checkArchiveReadiness(
 
   for (const slug of [...slugSet].sort()) {
     const ctx = contexts[slug];
-    if (isSlugArchiveReady(ctx)) {
+    if (isSlugArchiveReady(ctx, { projectRoot, slug })) {
       ready.push({
         slug,
         'current-step': ctx['current-step'],
@@ -77,9 +85,11 @@ export function checkArchiveReadiness(
       let reason = 'missing pipeline context';
       if (ctx) {
         reason =
-          step === 'verify' && status !== 'done'
-            ? 'verify not done'
-            : `at ${step}/${status}; need verify/done`;
+          step === 'verify' && status === 'done'
+            ? 'verify done but apply/verify audit.yaml failed the gate'
+            : step === 'verify' && status !== 'done'
+              ? 'verify not done'
+              : `at ${step}/${status}; need verify/done`;
       }
       incomplete.push({
         slug,

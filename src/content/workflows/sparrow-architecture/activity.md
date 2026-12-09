@@ -9,7 +9,7 @@
 
 有 UI 时另写 `architecture/frontend.md` 与 `design/{ui-slug}/spec.md`。无 UI 则不写这两份。
 
-更新 `project.md` 的限界上下文 / 交互上下文索引。不得改模板章节结构。正文语言遵循 harness `common/always/document-language.md`。
+更新 `project.md` 的限界上下文 / 交互上下文索引。不得改模板章节结构。正文语言遵循 harness `common/always/document-language.md`。本阶段 `evidence/architecture/audit.yaml` 已写且门禁可通过。
 
 ## 按需加载
 

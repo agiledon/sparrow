@@ -1,13 +1,13 @@
-# 对照规格与代码
+# 重放证据
 
-对照 `spec.md`、`api.md`、`tech.md`、`model.md` 与代码，按完整性 / 正确性 / 一致性检查。本步不打开新的附属文件。
+对该 slug 重放已登记证据的 `probe.replay`（同一 `sparrow-probe.mjs`），并跑 VER-05 集成（若绑定表存在）。禁止增加目录外的比较句。
 
-若该 slug 为交互上下文且存在 `requirement/ui/ui-contract.yaml`，必须额外执行 UI 保真核对：
+在项目根执行：
 
-1. 读取 `ui-contract.yaml`、`design/{slug}/ui-map.md`、`design/{slug}/fidelity_report.md`。
-2. 实际运行 DOM 保真用例与截图命令，**禁止**只读报告判定通过。
-3. 逐页检查：`required` 区域覆盖率、区域集合 / 顺序 / 父子关系、`data-cta` 归属、stepper 存在性。
-4. 缺区域、结构不一致、CTA 或 stepper 位置错误 → P1（核心画布缺失可判 P0）；颜色 / 间距偏差 → P2。
-5. 保真用例未实现或未运行 → P1。
+`node <本 skill 目录>/scripts/sparrow-probe.mjs <id> --slug {slug}`
+
+先重放上游阶段已登记 ID，再跑 VER-01…05。UI 契约存在时 VER-04 必须实际运行 DOM 命令，禁止只读报告。
+
+若尚无本阶段审计，执行 **sparrow-supporting-audit**（`stage=verify slug={slug}`）。产物：`evidence/{slug}/verify/findings.yaml` 与 `evidence/{slug}/verify/audit.yaml`。
 
 下一步：读取 `steps/05-report.md`。不要提前打开它。

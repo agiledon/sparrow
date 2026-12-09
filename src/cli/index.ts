@@ -30,6 +30,7 @@ import { readProjectConfig } from '../kernel/runtime/project-config.js';
 import { getSparrowVersion } from './shell/package-version.js';
 import { SkillRegistry } from '../kernel/skill/registry.js';
 import { IngestError, runClean, runIngest, showSection } from './ingest/index.js';
+import { runProbeCommand } from './commands/probe.js';
 
 const program = new Command();
 
@@ -53,6 +54,7 @@ Examples:
   $ sparrow init --force              Wipe specs and reset sparrow-state.json (asks for confirmation)
   $ sparrow ingest docs/prd.docx      Parse a requirement document into cached text and a read-plan
   $ sparrow ingest show docs/prd.docx --section s-1
+  $ sparrow probe REQ-04             Run a mechanical evidence probe
   $ sparrow update                   Check and update to the latest version
   $ sparrow --version                Show version
 
@@ -332,6 +334,21 @@ ingest
     } catch (error) {
       failIngest(error);
     }
+  });
+
+program
+  .command('probe')
+  .description('Run a mechanical evidence probe by catalog id')
+  .argument('<id>', 'Evidence id (e.g. REQ-04)')
+  .option('--slug <slug>', 'Bounded-context or interaction-context slug')
+  .option('--change-id <id>', 'Change workspace id (default: active-change.changeId)')
+  .option('--project-root <dir>', 'Project root (default: cwd)')
+  .action((id: string, options: { slug?: string; changeId?: string; projectRoot?: string }) => {
+    runProbeCommand(id, {
+      slug: options.slug,
+      changeId: options.changeId,
+      projectRoot: ingestProjectRoot(options.projectRoot),
+    });
   });
 
 // Default command: show help if no command given

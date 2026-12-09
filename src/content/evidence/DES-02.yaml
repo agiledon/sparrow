@@ -1,0 +1,21 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-02
+stage: design
+category: service-contract-shape
+axes:
+  - completeness
+claim: 每个 API 具备方法、路径、请求字段、响应字段、错误。
+probe:
+  kind: regex
+  spec: |
+    file: design/{slug}/api.md
+    patterns:
+      - 方法
+      - 路径
+      - 请求
+      - 响应
+      - 错误
+  replay: sparrow-probe DES-02
+upstream:
+  - DES-01
+severity: FATAL

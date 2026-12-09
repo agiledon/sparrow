@@ -1,0 +1,18 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-03
+stage: architecture
+category: bounded-context-topology
+axes:
+  - correctness
+claim: BC 名称为名词，不含「系统」「服务」后缀。
+probe:
+  kind: regex
+  spec: |
+    file: architecture/bounded-contexts.md
+    forbid:
+      - 系统$
+      - 服务$
+  replay: sparrow-probe ARCH-03
+upstream:
+  - ARCH-01
+severity: INFO

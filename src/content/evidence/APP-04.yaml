@@ -1,0 +1,15 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-04
+stage: apply
+category: layering
+axes:
+  - correctness
+claim: 本模块不 import 其他 slug 的 domain/ 类型。
+probe:
+  kind: import-graph
+  spec: |
+    forbid: cross-slug-domain
+  replay: sparrow-probe APP-04
+upstream:
+  - APP-03
+severity: ERROR

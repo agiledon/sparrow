@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: PLN-07
+stage: plan
+category: service-contract-shape
+axes:
+  - completeness
+claim: 每个公开 API 有 qa 契约测试任务。
+probe:
+  kind: set-subset
+  spec: |
+    left: design/{slug}/api.md#public-apis
+    right: design/{slug}/plan.md#qa-contract-tasks
+  replay: sparrow-probe PLN-07
+upstream:
+  - DES-01
+severity: ERROR

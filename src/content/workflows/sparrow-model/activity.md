@@ -6,7 +6,7 @@
 
 - 后端或交互上下文都写入 `design/{slug}/model.md`（交互上下文仍为单文件，不拆 view-model）
 
-不得改模板章节。
+不得改模板章节。本阶段 `evidence/{slug}/model/audit.yaml` 已写且门禁可通过。
 
 ## 按需加载
 

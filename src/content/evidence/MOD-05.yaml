@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-05
+stage: model
+category: domain-invariants
+axes:
+  - completeness
+  - consistency
+claim: 每个 P-* 至少映射到一个操作或不变式名。
+probe:
+  kind: set-subset
+  spec: |
+    left: design/{slug}/spec.md#p-star
+    right: design/{slug}/model.md#operations
+  replay: sparrow-probe MOD-05
+upstream:
+  - ARCH-08
+severity: ERROR

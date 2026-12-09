@@ -4,7 +4,11 @@
  */
 
 import { SPARROW_DIR } from '../../kernel/runtime/spec-paths.js';
-import { readProjectConfig, writeProjectConfig } from '../../kernel/runtime/project-config.js';
+import {
+  parseBlockAt,
+  readProjectConfig,
+  writeProjectConfig,
+} from '../../kernel/runtime/project-config.js';
 import type { SkillDefinition, SkillRegistry } from '../../kernel/skill/registry.js';
 import { installAgentSkills } from './install-agent-skills.js';
 import type { CommandContent } from '../adapters/types.js';
@@ -81,6 +85,10 @@ export function generateProjectConfig(ctx: ProjectContext): string {
   const lang =
     ctx.lang ??
     (typeof existing.lang === 'string' && existing.lang ? existing.lang : 'zh-Hans');
+  const existingVerify =
+    existing.verify && typeof existing.verify === 'object'
+      ? (existing.verify as Record<string, unknown>)
+      : {};
 
   const config = {
     version,
@@ -91,6 +99,9 @@ export function generateProjectConfig(ctx: ProjectContext): string {
     outputBase: 'docs/sparrow',
     codeBase: 'backend',
     frontendBase: 'frontend',
+    verify: {
+      blockAt: parseBlockAt(existingVerify.blockAt),
+    },
     ...(existingPlugins.length > 0 ? { plugins: existingPlugins } : {}),
   };
 

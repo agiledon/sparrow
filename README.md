@@ -65,7 +65,7 @@ The **process workflow** is Sparrow's main spec-driven DDD pipeline — eight or
 | 4 | `/sparrow-model @{slug}` | Team | Domain modeling (backend bounded context) or ViewModel + prototype-region-aligned component tree (Interaction Context) |
 | 5 | `/sparrow-plan @{slug}` | Team | Devise implementation plan with per-page UI fidelity acceptance, not just a task checklist |
 | 6 | `/sparrow-apply @{slug}` | Team | Generate DDD-structured code (backend) or frontend + BFF code (Interaction Context), enforcing the prototype contract and `fidelity_report.md` |
-| 7 | `/sparrow-verify @{slug}` | Team | Verify code against spec.md, api.md, tech.md, model.md, and the UI contract (DOM + screenshots) |
+| 7 | `/sparrow-verify @{slug}` | Team | Replay registered evidence probes and product-level integration (same claims as in-stage audit) |
 | 8 | `/sparrow-archive` | Product | Collect all slugs' delivery specs (not source code) and promote into `master/` for versioning |
 
 **How process workflows run:**
@@ -74,6 +74,7 @@ The **process workflow** is Sparrow's main spec-driven DDD pipeline — eight or
 - **Team-level** steps (3–7) run **per slug** — once for each bounded context and Interaction Context. All contexts share the same commands and are fully orthogonal: no mutual dependencies, executable in any order or in parallel.
 - **Product-level** `archive` (8) runs **once** per change after all team-level slugs complete — it collects every slug's delivery specs (not source code) and promotes them into `master/` for versioning.
 - After any step, pause to review artifacts, refine through dialog, and re-run — the next step always reads the latest version.
+- After writing artifacts, run **in-stage audit** (`/sparrow-supporting-audit`) with `stage=<workflow id>`. `done` is granted only when `audit.yaml` passes the kernel gate. The same skill, evidence files, and CLI exit codes apply on Cursor, OpenCode, Claude Code, Codex, Pi, Qoder, Trae, and Kiro.
 
 **Spec layout**: Active work happens under `docs/sparrow/change/current/{change-id}/`; the published baseline lives in `docs/sparrow/master/` (populated after the first **archive promote**). `development-mode` (`tbd` | `greenfield` | `increment` | `brownfield`) is stored in `.sparrow/sparrow-state.json`. Brownfield process pipeline is not supported yet. See [Output Structure](#output-structure).
 
@@ -89,12 +90,14 @@ All supporting commands use the `sparrow-supporting-` prefix and the `kind: supp
 |----------|---------|--------------|
 | **Harness** | `/sparrow-supporting-harness` | View, add, and maintain constraint assets — the project-level "must / must not" DDD rules that process workflow skills load before executing |
 | **Reconcile** | `/sparrow-supporting-reconcile` | After vibe coding or bugfixes, reconcile **existing** spec docs and harness constraints with current code — without changing architecture or creating new spec files |
+| **Audit** | `/sparrow-supporting-audit` | After a process step writes artifacts, run that stage's evidence probes and write `audit.yaml`. Installed for every selected tool; behavior is file- and CLI-based, not host-specific |
 
 **Typical supporting workflow usage:**
 
 - **Before or during process steps** — use **harness** to add project-specific constraints (coding standards, naming rules, integration policies) that every subsequent process workflow skill will enforce.
 - **After ad-hoc changes** — use **reconcile** when code has drifted from specs (manual edits, quick fixes, exploratory coding) to bring documentation and constraints back in sync with reality.
-- **After verify failures** — when P0/P1 issues trace back to spec drift rather than code bugs, reconcile first, then re-run verify.
+- **After writing process artifacts** — run **audit** before `done`. Findings at or above `verify.blockAt` (default `ERROR`) block the next step; lower findings must still be ledgered.
+- **After verify failures** — when blocking findings trace back to spec drift rather than code bugs, reconcile first, then re-run audit / verify.
 
 ## Installation
 
@@ -298,10 +301,10 @@ Interaction Context: `frontend/features/`, `edge/bff/`, plus `design/{slug}/fide
 
 ### Step 7: sparrow-verify (Team-level, per context)
 
-**Input**: Applied code + change workspace `spec.md` / `api.md` / `tech.md` / `model.md`; Interaction Context also `ui-contract.yaml`, `ui-map.md`, and `fidelity_report.md`  
-**Output**: `design/{slug}/verify_report.md`
+**Input**: In-stage `audit.yaml` / `findings.yaml` plus registered `probe.replay` commands for that slug  
+**Output**: `design/{slug}/verify_report.md` (grouped by completeness / consistency / correctness, then FATAL→DEBUG) and `evidence/{slug}/verify/audit.yaml`
 
-Runs after apply for the selected slug(s). Interaction Context verification actually runs the DOM fidelity tests and screenshots; missing required regions, collapsed layouts, misplaced CTAs, or table-based canvases are P1 (a missing core canvas may be P0).
+Runs after apply for the selected slug(s). It **replays** the same evidence probes used during the stage; it does not start a new free-form spec-vs-code comparison. UI contract probes still run DOM commands rather than reading a report.
 
 ### Step 8: sparrow-archive (Product-level)
 
@@ -440,7 +443,7 @@ Both files live under `.sparrow/` in the project root. They are created by `spar
 
 ### sparrow-config.json
 
-Project tool config: Sparrow version, selected AI tools, project name, document language (`lang`, BCP 47), and optional plugins. Generated at `.sparrow/sparrow-config.json` (migrates leftover `sparrow.json`). `lang` is set by `--lang`, otherwise the OS UI language, otherwise `zh-Hans`. Re-init keeps an existing `lang` unless `--lang` is passed. Markdown specs follow `lang`; source code and HTML prototypes do not. Abbreviations such as `SD-` and `BS-` appear only inside identifiers.
+Project tool config: Sparrow version, selected AI tools, project name, document language (`lang`, BCP 47), `verify.blockAt` (audit blocking threshold, default `ERROR`), and optional plugins. Generated at `.sparrow/sparrow-config.json` (migrates leftover `sparrow.json`). `lang` is set by `--lang`, otherwise the OS UI language, otherwise `zh-Hans`. Re-init keeps an existing `lang` and `verify.blockAt` unless you replace them. Markdown specs follow `lang`; source code and HTML prototypes do not. Abbreviations such as `SD-` and `BS-` appear only inside identifiers.
 
 Typical example after `sparrow init`:
 
@@ -450,6 +453,7 @@ Typical example after `sparrow init`:
   "tools": ["cursor", "claude"],
   "projectName": "my-project",
   "lang": "zh-Hans",
+  "verify": { "blockAt": "ERROR" },
   "createdAt": "2026-09-20T08:00:00.000Z",
   "outputBase": "docs/sparrow",
   "codeBase": "backend",

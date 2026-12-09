@@ -4,7 +4,7 @@
 
 相对 `docs/sparrow/change/current/{activeChangeId}/`，写入 `design/{slug}/plan.md`。
 
-每个任务以 `## 任务` 开头，含执行方、可并行、checklist 步骤。不得改模板章节骨架。
+每个任务以 `## 任务` 开头，含执行方、可并行、checklist 步骤。不得改模板章节骨架。本阶段 `evidence/{slug}/plan/audit.yaml` 已写且门禁可通过。
 
 ## 按需加载
 

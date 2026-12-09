@@ -21,6 +21,18 @@ function seedChange(root: string, changeId: string): string {
   return base;
 }
 
+test('promote skips evidence workspace files', () => {
+  const root = mkdtempSync(join(tmpdir(), 'sparrow-promote-ev-'));
+  const changeId = 'first-ddd';
+  const base = seedChange(root, changeId);
+  mkdirSync(join(base, 'evidence', 'requirement'), { recursive: true });
+  writeFileSync(join(base, 'evidence', 'requirement', 'audit.yaml'), 'stage: requirement\n', 'utf-8');
+
+  const result = promoteChangeToMaster(root, changeId, '2026-06-06', { source: 'current' });
+  assert.equal(result.promotedFiles.includes('evidence/requirement/audit.yaml'), false);
+  assert.equal(existsSync(join(root, MASTER_ROOT, 'evidence/requirement/audit.yaml')), false);
+});
+
 test('promote ADDED creates master files and skips plan.md', () => {
   const root = mkdtempSync(join(tmpdir(), 'sparrow-promote-'));
   const changeId = 'first-ddd';

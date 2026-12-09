@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-08
+stage: requirement
+category: problem-space-structure
+axes:
+  - correctness
+  - completeness
+claim: 已命名 BS 数未达阈值则禁止存在 capability.md/scenario.md；达到或超过阈值则场景含谁/为何/何时/做什么/何处。
+probe:
+  kind: files-exist
+  spec: |
+    rule: problem-space-threshold
+    forbiddenBelow:
+      - requirement/business/**/capability.md
+      - requirement/business/**/scenario.md
+  replay: sparrow-probe REQ-08
+upstream:
+  - REQ-06
+severity: ERROR

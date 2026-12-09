@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: PLN-08
+stage: plan
+category: ui-fidelity
+axes:
+  - completeness
+  - consistency
+claim: 每页任务列出契约 required region id；存在全页保真任务。
+probe:
+  kind: set-equal
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-contract.yaml
+    left: ui-contract.required-regions
+    right: design/{slug}/plan.md#page-regions
+  replay: sparrow-probe PLN-08
+upstream:
+  - DES-09
+severity: ERROR
+when: interaction

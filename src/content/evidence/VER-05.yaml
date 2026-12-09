@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: VER-05
+stage: verify
+category: contract-binding
+axes:
+  - completeness
+  - consistency
+  - correctness
+claim: 绑定表操作对端可达且字段 diff 为空。
+probe:
+  kind: schema-diff
+  spec: |
+    skipIfMissing:
+      - architecture/frontend.md
+    left: binding-table
+    right: peer-provided
+  replay: sparrow-probe VER-05
+upstream:
+  - APP-10
+severity: ERROR

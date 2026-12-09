@@ -4,11 +4,15 @@ import specLayoutGuideMd from './workflows/_shared/spec-layout-guide.md';
 export const specLayoutGuide = specLayoutGuideMd;
 
 import _shared_archive_gate_md from './workflows/_shared/archive-gate.md';
+import _shared_assets_audit_yaml from './workflows/_shared/assets/audit.yaml';
+import _shared_assets_findings_yaml from './workflows/_shared/assets/findings.yaml';
 import _shared_assets_project_md from './workflows/_shared/assets/project.md';
+import _shared_evidence_templates_md from './workflows/_shared/evidence-templates.md';
 import _shared_grill_me_md from './workflows/_shared/grill-me.md';
 import _shared_output_existence_check_md from './workflows/_shared/output-existence-check.md';
 import _shared_project_md_update_md from './workflows/_shared/project-md-update.md';
 import _shared_revise_gate_md from './workflows/_shared/revise-gate.md';
+import _shared_scripts_sparrow_probe_mjs from './workflows/_shared/scripts/sparrow-probe.mjs';
 import _shared_scripts_sparrow_promote_mjs from './workflows/_shared/scripts/sparrow-promote.mjs';
 import _shared_scripts_sparrow_state_mjs from './workflows/_shared/scripts/sparrow-state.mjs';
 import _shared_spec_layout_guide_md from './workflows/_shared/spec-layout-guide.md';
@@ -17,6 +21,7 @@ import _shared_version_metadata_md from './workflows/_shared/version-metadata.md
 
 export const sharedReferences: Record<string, string> = {
   'archive-gate.md': _shared_archive_gate_md,
+  'evidence-templates.md': _shared_evidence_templates_md,
   'grill-me.md': _shared_grill_me_md,
   'output-existence-check.md': _shared_output_existence_check_md,
   'project-md-update.md': _shared_project_md_update_md,
@@ -27,10 +32,13 @@ export const sharedReferences: Record<string, string> = {
 };
 
 export const sharedAssets: Record<string, string> = {
+  'audit.yaml': _shared_assets_audit_yaml,
+  'findings.yaml': _shared_assets_findings_yaml,
   'project.md': _shared_assets_project_md,
 };
 
 export const sharedScripts: Record<string, string> = {
+  'sparrow-probe.mjs': _shared_scripts_sparrow_probe_mjs,
   'sparrow-promote.mjs': _shared_scripts_sparrow_promote_mjs,
   'sparrow-state.mjs': _shared_scripts_sparrow_state_mjs,
 };
@@ -156,6 +164,11 @@ import _wf_sparrow_requirement_steps_07_structure_md from './workflows/sparrow-r
 import _wf_sparrow_requirement_steps_08_services_md from './workflows/sparrow-requirement/steps/08-services.md';
 import _wf_sparrow_requirement_steps_09_ui_md from './workflows/sparrow-requirement/steps/09-ui.md';
 import _wf_sparrow_requirement_steps_10_index_md from './workflows/sparrow-requirement/steps/10-index.md';
+import _wf_sparrow_supporting_audit_activity_md from './workflows/sparrow-supporting-audit/activity.md';
+import _wf_sparrow_supporting_audit_steps_01_load_md from './workflows/sparrow-supporting-audit/steps/01-load.md';
+import _wf_sparrow_supporting_audit_steps_02_probe_md from './workflows/sparrow-supporting-audit/steps/02-probe.md';
+import _wf_sparrow_supporting_audit_steps_03_record_md from './workflows/sparrow-supporting-audit/steps/03-record.md';
+import _wf_sparrow_supporting_audit_steps_04_summarize_md from './workflows/sparrow-supporting-audit/steps/04-summarize.md';
 import _wf_sparrow_supporting_harness_activity_md from './workflows/sparrow-supporting-harness/activity.md';
 import _wf_sparrow_supporting_harness_steps_01_read_md from './workflows/sparrow-supporting-harness/steps/01-read.md';
 import _wf_sparrow_supporting_harness_steps_02_edit_md from './workflows/sparrow-supporting-harness/steps/02-edit.md';
@@ -183,6 +196,7 @@ export const skillTemplates: Record<string, string> = {
   'sparrow-model/SKILL.md': _wf_sparrow_model_activity_md,
   'sparrow-plan/SKILL.md': _wf_sparrow_plan_activity_md,
   'sparrow-requirement/SKILL.md': _wf_sparrow_requirement_activity_md,
+  'sparrow-supporting-audit/SKILL.md': _wf_sparrow_supporting_audit_activity_md,
   'sparrow-supporting-harness/SKILL.md': _wf_sparrow_supporting_harness_activity_md,
   'sparrow-supporting-reconcile/SKILL.md': _wf_sparrow_supporting_reconcile_activity_md,
   'sparrow-verify/SKILL.md': _wf_sparrow_verify_activity_md,
@@ -310,6 +324,12 @@ export const skillExtras: Record<string, Record<string, string>> = {
     'steps/09-ui.md': _wf_sparrow_requirement_steps_09_ui_md,
     'steps/10-index.md': _wf_sparrow_requirement_steps_10_index_md,
   },
+  'sparrow-supporting-audit': {
+    'steps/01-load.md': _wf_sparrow_supporting_audit_steps_01_load_md,
+    'steps/02-probe.md': _wf_sparrow_supporting_audit_steps_02_probe_md,
+    'steps/03-record.md': _wf_sparrow_supporting_audit_steps_03_record_md,
+    'steps/04-summarize.md': _wf_sparrow_supporting_audit_steps_04_summarize_md,
+  },
   'sparrow-supporting-harness': {
     'steps/01-read.md': _wf_sparrow_supporting_harness_steps_01_read_md,
     'steps/02-edit.md': _wf_sparrow_supporting_harness_steps_02_edit_md,
@@ -343,43 +363,61 @@ export const workflowBlocks: Record<string, string> = {
   'sparrow-verify.md': _wf_sparrow_verify_guideline_md,
 };
 
+import _h_apply_evidence_md from './harness/apply/evidence.md';
 import _h_apply_implementation_md from './harness/apply/implementation.md';
 import _h_arch_bounded_contexts_md from './harness/arch/bounded-contexts.md';
+import _h_arch_evidence_md from './harness/arch/evidence.md';
 import _h_arch_frontend_md from './harness/arch/frontend.md';
 import _h_arch_spec_slice_md from './harness/arch/spec-slice.md';
+import _h_archive_evidence_md from './harness/archive/evidence.md';
 import _h_common_README_md from './harness/common/README.md';
 import _h_common_always_document_language_md from './harness/common/always/document-language.md';
+import _h_common_always_evidence_severity_md from './harness/common/always/evidence-severity.md';
 import _h_common_always_interactive_interaction_md from './harness/common/always/interactive-interaction.md';
 import _h_common_conditional_brownfield_md from './harness/common/conditional/brownfield.md';
 import _h_constitution_md from './harness/constitution.md';
 import _h_design_api_design_md from './harness/design/api-design.md';
+import _h_design_evidence_md from './harness/design/evidence.md';
 import _h_design_ui_fidelity_md from './harness/design/ui-fidelity.md';
 import _h_model_architecture_md from './harness/model/architecture.md';
 import _h_model_domain_modeling_md from './harness/model/domain-modeling.md';
+import _h_model_evidence_md from './harness/model/evidence.md';
 import _h_model_view_modeling_md from './harness/model/view-modeling.md';
+import _h_plan_evidence_md from './harness/plan/evidence.md';
+import _h_requirement_evidence_md from './harness/requirement/evidence.md';
 import _h_requirement_ingest_cli_md from './harness/requirement/ingest-cli.md';
 import _h_requirement_requirements_md from './harness/requirement/requirements.md';
 import _h_requirement_subdomains_md from './harness/requirement/subdomains.md';
+import _h_verify_replay_md from './harness/verify/replay.md';
 
 export interface BundledHarnessEntry { relPath: string; title: string; body: string; }
 
 export const bundledHarnessBodies: Record<string, { title: string; body: string }> = {
+  'apply/evidence.md': { title: "实现阶段证据", body: _h_apply_evidence_md },
   'apply/implementation.md': { title: "代码实现约束（apply / implementation）", body: _h_apply_implementation_md },
   'arch/bounded-contexts.md': { title: "限界上下文（Bounded Context）约束（arch / bounded-contexts）", body: _h_arch_bounded_contexts_md },
+  'arch/evidence.md': { title: "架构阶段证据", body: _h_arch_evidence_md },
   'arch/frontend.md': { title: "前端架构约束（arch / frontend）", body: _h_arch_frontend_md },
   'arch/spec-slice.md': { title: "规格切片约束（arch / spec-slice）", body: _h_arch_spec_slice_md },
+  'archive/evidence.md': { title: "归档阶段证据", body: _h_archive_evidence_md },
   'common/README.md': { title: "通用约束（common）", body: _h_common_README_md },
   'common/always/document-language.md': { title: "文档语言（common / always / document-language）", body: _h_common_always_document_language_md },
+  'common/always/evidence-severity.md': { title: "证据严重级别与阻断开关", body: _h_common_always_evidence_severity_md },
   'common/always/interactive-interaction.md': { title: "互动式交互纪律（interactive-interaction）", body: _h_common_always_interactive_interaction_md },
   'common/conditional/brownfield.md': { title: "棕地项目约束（brownfield）", body: _h_common_conditional_brownfield_md },
   'constitution.md': { title: "Sparrow 约束资产宪法（Harness Constitution）", body: _h_constitution_md },
   'design/api-design.md': { title: "API 设计约束（design / api-design）", body: _h_design_api_design_md },
+  'design/evidence.md': { title: "设计阶段证据", body: _h_design_evidence_md },
   'design/ui-fidelity.md': { title: "UI 保真验证约束（design / ui-fidelity）", body: _h_design_ui_fidelity_md },
   'model/architecture.md': { title: "领域建模架构约束（model / architecture）", body: _h_model_architecture_md },
   'model/domain-modeling.md': { title: "领域建模约束（model / domain-modeling）", body: _h_model_domain_modeling_md },
+  'model/evidence.md': { title: "建模阶段证据", body: _h_model_evidence_md },
   'model/view-modeling.md': { title: "View Model 建模约束（model / view-modeling）", body: _h_model_view_modeling_md },
+  'plan/evidence.md': { title: "计划阶段证据", body: _h_plan_evidence_md },
+  'requirement/evidence.md': { title: "需求阶段证据", body: _h_requirement_evidence_md },
   'requirement/ingest-cli.md': { title: "原始需求文档 ingest（requirement）", body: _h_requirement_ingest_cli_md },
   'requirement/requirements.md': { title: "需求约束（requirement / requirements）", body: _h_requirement_requirements_md },
   'requirement/subdomains.md': { title: "子领域（Subdomain）约束（requirement / subdomains）", body: _h_requirement_subdomains_md },
+  'verify/replay.md': { title: "验证阶段证据（事后重放）", body: _h_verify_replay_md },
 };
 

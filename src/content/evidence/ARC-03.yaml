@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARC-03
+stage: archive
+category: change-archive
+axes:
+  - completeness
+  - correctness
+claim: 部分归档不得晋升未完成 slug。
+probe:
+  kind: set-subset
+  spec: |
+    left: promote.slugs
+    right: archive-ready.slugs
+  replay: sparrow-probe ARC-03
+upstream:
+  - ARC-01
+severity: FATAL

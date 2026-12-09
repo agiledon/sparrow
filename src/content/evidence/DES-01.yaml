@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-01
+stage: design
+category: service-contract-shape
+axes:
+  - completeness
+  - consistency
+claim: 公开 API 个数 = 本 slug spec 中 BS 个数。
+probe:
+  kind: count-equal
+  spec: |
+    left: design/{slug}/api.md#public-apis
+    right: design/{slug}/spec.md#bs
+  replay: sparrow-probe DES-01
+upstream:
+  - ARCH-06
+severity: FATAL

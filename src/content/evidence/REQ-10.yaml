@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-10
+stage: requirement
+category: ui-contract-structure
+axes:
+  - completeness
+  - consistency
+claim: 每条 UI 操作流程步骤可回溯到 EBP-*，无孤儿页、无无 BS 的页面操作。
+probe:
+  kind: set-subset
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-spec.md
+    left: ui-spec.ebp-bs-page
+    right: catalog.ebp-bs
+  replay: sparrow-probe REQ-10
+upstream:
+  - REQ-04
+severity: FATAL
+when: has-ui

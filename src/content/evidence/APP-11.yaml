@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-11
+stage: apply
+category: interaction-aggregation
+axes:
+  - correctness
+  - consistency
+claim: 前端只请求 BFF；RealClient ⊆ architecture/api.md。
+probe:
+  kind: import-graph
+  spec: |
+    skipIfMissing:
+      - architecture/frontend.md
+    frontendCalls: bff-only
+  replay: sparrow-probe APP-11
+upstream:
+  - DES-08
+severity: ERROR
+when: interaction

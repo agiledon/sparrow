@@ -8,6 +8,7 @@
 - 写入 `design/{slug}/code_review.md`
 - 交互上下文：写入 `design/{slug}/fidelity_report.md`，且 UI 契约保真用例通过
 - 更新 `project.md`
+- `evidence/{slug}/apply/audit.yaml` 已写且门禁可通过
 
 后端代码在 `backend/`；交互上下文在 `frontend/` 与 `edge/bff/`。代码本身不走文档模板。
 

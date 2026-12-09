@@ -1,0 +1,18 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-09
+stage: model
+category: persistence-mapping
+axes:
+  - completeness
+  - consistency
+claim: tech 声明持久化时，每个需持久属性有映射行；一聚合一仓储。
+probe:
+  kind: set-equal
+  spec: |
+    left: design/{slug}/model.md#persistent-attrs
+    right: design/{slug}/model.md#mapping-rows
+  replay: sparrow-probe MOD-09
+upstream:
+  - DES-05
+  - MOD-01
+severity: ERROR

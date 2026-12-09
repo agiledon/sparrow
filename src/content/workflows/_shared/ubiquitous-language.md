@@ -23,7 +23,9 @@
 | delta.md | `change/current/{id}/delta.md`。该 change 的修订对账。每节含影响范围与 ADDED / MODIFIED / REMOVED / RENAMED。不进入 master。 |
 | 修订号 | 同一份 change 内的 `r1`、`r2`。不是 master 文档版本号。新的 increment change 从 `r1` 重新计。 |
 | project.md（master） | `docs/sparrow/master/project.md`。promote 后的基线索引。 |
-| sparrow-config.json | `.sparrow/sparrow-config.json`。工具列表、项目名、版本、plugins（`enabled: false` 禁用该插件）、`lang`（文档语言，BCP 47；缺省 `zh-Hans`）。 |
+| sparrow-config.json | `.sparrow/sparrow-config.json`。工具列表、项目名、版本、plugins（`enabled: false` 禁用该插件）、`lang`（文档语言，BCP 47；缺省 `zh-Hans`）、`verify.blockAt`（审计阻断阈值，缺省 `ERROR`）。 |
+| 证据 / evidence | 阶段验收的可判定命题。定义在框架 `src/content/evidence/{id}.yaml`（模板 A）；事中写入 change 工作区 `evidence/**`（模板 B/C），不晋升 master。 |
+| sparrow-supporting-audit | 支持工作流。写出产物后按证据目录跑 probe 并写 `audit.yaml`。经全部 ToolCommandAdapter 安装，行为由文件与 CLI 退出码决定。 |
 | sparrow-state.json | `.sparrow/sparrow-state.json`。流水线状态源。 |
 
 ## 问题空间（requirement）

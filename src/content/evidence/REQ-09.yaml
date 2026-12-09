@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-09
+stage: requirement
+category: quality-traceable
+axes:
+  - completeness
+  - consistency
+claim: quality.md 无空章节；每条可观察质量条款标注至少一个 BS-*，且该 BS 存在。
+probe:
+  kind: set-subset
+  spec: |
+    left: quality.bs-ids
+    right: business-services.ids
+  replay: sparrow-probe REQ-09
+upstream:
+  - REQ-06
+severity: ERROR

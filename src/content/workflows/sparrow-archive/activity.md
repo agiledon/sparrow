@@ -11,7 +11,7 @@
 - **未**将 `backend/`、`frontend/`、`edge/bff/` 源代码纳入 archive
 - 完整则结束变更；部分则剪掉已完成 slug，**保留** changeId
 
-本阶段不在 change 工作区新增文档。
+本阶段不在 change 工作区新增文档（`evidence/archive/audit.yaml` 除外）。
 
 ## 按需加载
 

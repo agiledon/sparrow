@@ -1,0 +1,26 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-06
+stage: requirement
+category: coverage-closed
+axes:
+  - completeness
+claim: 每个业务服务含编号、动宾名、作为…我想要…以便…描述、触发、基本流程、替代流程、EARS 验收、追溯。
+probe:
+  kind: regex
+  spec: |
+    globs:
+      - requirement/business/**/business-services.md
+    patterns:
+      - BS-
+      - 作为
+      - 我想要
+      - 以便
+      - 触发
+      - 基本流程
+      - 替代流程
+      - 验收
+      - 追溯
+  replay: sparrow-probe REQ-06
+upstream:
+  - REQ-05
+severity: FATAL

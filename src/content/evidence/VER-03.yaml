@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: VER-03
+stage: verify
+category: change-archive
+axes:
+  - completeness
+claim: unrecorded 为空，低于 blockAt 的发现均为 recorded。
+probe:
+  kind: set-equal
+  spec: |
+    left: evidence/{slug}/apply/audit.yaml#unrecorded
+    right: []
+  replay: sparrow-probe VER-03
+upstream:
+  - VER-02
+severity: FATAL

@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARC-01
+stage: archive
+category: change-archive
+axes:
+  - completeness
+  - consistency
+claim: 每个要归档 slug：verify+done 且 VER-02 成立。
+probe:
+  kind: command
+  spec: |
+    check: sparrow-state check-archive
+  replay: sparrow-probe ARC-01
+upstream:
+  - VER-02
+severity: FATAL

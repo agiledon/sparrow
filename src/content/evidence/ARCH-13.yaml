@@ -1,0 +1,21 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-13
+stage: architecture
+category: interaction-aggregation
+axes:
+  - completeness
+claim: 存在且仅一个交互上下文；frontend.md 与 design/{ui-slug}/spec.md 存在。
+probe:
+  kind: files-exist
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-spec.md
+    paths:
+      - architecture/frontend.md
+    globs:
+      - design/*/spec.md
+  replay: sparrow-probe ARCH-13
+upstream:
+  - REQ-10
+severity: FATAL
+when: has-ui

@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: PLN-06
+stage: plan
+category: layering
+axes:
+  - correctness
+claim: 任务顺序：领域 → 基础设施 → 应用 → api。
+probe:
+  kind: regex
+  spec: |
+    file: design/{slug}/plan.md
+    order:
+      - domain
+      - infrastructure
+      - application
+      - api
+  replay: sparrow-probe PLN-06
+upstream:
+  - PLN-01
+severity: ERROR

@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-06
+stage: apply
+category: domain-invariants
+axes:
+  - correctness
+claim: 每个 P-* 的行为 probe 为真。「类/方法存在」不是 probe。
+probe:
+  kind: command
+  spec: |
+    tests: p-star-behavior
+    forbid: method-exists-only
+  replay: sparrow-probe APP-06
+upstream:
+  - MOD-05
+severity: ERROR

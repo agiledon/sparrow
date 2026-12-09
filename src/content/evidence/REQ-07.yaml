@@ -1,0 +1,22 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-07
+stage: requirement
+category: coverage-closed
+axes:
+  - correctness
+claim: 验收标准句式属于 harness 五种 EARS 句式之一。
+probe:
+  kind: regex
+  spec: |
+    globs:
+      - requirement/business/**/business-services.md
+    patterns:
+      - 当.*时
+      - 如果.*那么
+      - 在.*期间
+      - 凡是
+      - 系统应
+  replay: sparrow-probe REQ-07
+upstream:
+  - REQ-06
+severity: ERROR

@@ -7,6 +7,7 @@
 ```text
 pipeline.contexts[slug].current-step === "verify"
 AND pipeline.contexts[slug].status === "done"
+AND evidence/{slug}/apply/audit.yaml 与 evidence/{slug}/verify/audit.yaml 通过同一 audit-gate
 ```
 
 Slug 清单 = `pipeline.contexts` keys ∪ `change/current/{change-id}/design/*`。仅有目录无 state → **未完成**。
@@ -28,6 +29,6 @@ node <本 skill 目录>/scripts/sparrow-promote.mjs <change-id> <synced-at> [--s
 ```
 
 - **ADDED**：新建；**MODIFIED**：文末追加 delta；**REMOVED**：仅记历史，不删 master 文件
-- 排除 `proposal.md`、`delta.md`、`design/{slug}/plan.md`
+- 排除 `proposal.md`、`delta.md`、`design/{slug}/plan.md`、`evidence/`
 - `delta.md` 不进入 master。完整归档时随 change 目录留在 `archive/`。部分归档时它留在 `change/current/{id}/`，不随共享物移走
 - 历史按 `### shared` / `### slug: {slug}` 分组写入 requirement/design revision-history

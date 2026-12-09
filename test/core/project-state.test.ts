@@ -28,6 +28,8 @@ import {
   STATE_FILE,
 } from '../../src/kernel/runtime/spec-paths.js';
 import { generateProjectConfig } from '../../src/cli/agent-skill/generation.js';
+import { catalogIdsForStage } from '../../src/kernel/runtime/audit-gate.js';
+import yaml from 'js-yaml';
 
 function tmpRoot(prefix: string): string {
   return mkdtempSync(join(tmpdir(), prefix));
@@ -166,6 +168,34 @@ test('wipeSpecTrees empties spec dirs but keeps skeleton', () => {
   assert.equal(existsSync(join(root, MASTER_ROOT, 'requirement', 'prd.md')), false);
 });
 
+function writePassingSlugAudits(root: string, slug: string): void {
+  generateProjectConfig({
+    projectRoot: root,
+    projectName: 'demo',
+    version: '0.6.2',
+    toolIds: ['cursor'],
+  });
+  for (const stage of ['apply', 'verify'] as const) {
+    const catalogIds = catalogIdsForStage(stage);
+    const dir = join(root, CHANGE_CURRENT, 'c1', 'evidence', slug, stage);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, 'audit.yaml'),
+      yaml.dump({
+        stage,
+        slug,
+        blockAt: 'ERROR',
+        catalogIds,
+        ranIds: catalogIds,
+        openBlocking: [],
+        ledgered: [],
+        resolved: [],
+        unrecorded: [],
+      }),
+    );
+  }
+}
+
 test('checkArchiveReadiness: verify/done is ready; design slug without state is incomplete', () => {
   const root = tmpRoot('sparrow-archive-ready-');
   mkdirSync(join(root, '.sparrow'), { recursive: true });
@@ -183,6 +213,7 @@ test('checkArchiveReadiness: verify/done is ready; design slug without state is 
       },
     },
   });
+  writePassingSlugAudits(root, 'orders');
 
   const r = checkArchiveReadiness(root);
   assert.equal(r.changeId, 'c1');

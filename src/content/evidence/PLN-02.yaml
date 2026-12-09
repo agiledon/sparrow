@@ -1,0 +1,18 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: PLN-02
+stage: plan
+category: plan-evidence
+axes:
+  - completeness
+claim: 每个任务挂至少一个证据 ID。
+probe:
+  kind: regex
+  spec: |
+    file: design/{slug}/plan.md
+    patterns:
+      - evidence:
+      - (REQ|ARCH|DES|MOD|PLN|APP)-
+  replay: sparrow-probe PLN-02
+upstream:
+  - PLN-01
+severity: FATAL

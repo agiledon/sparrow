@@ -1,0 +1,23 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-09
+stage: design
+category: ui-fidelity
+axes:
+  - completeness
+claim: tech.md 写明保真命令、三视口、DOM 断言与截图。
+probe:
+  kind: regex
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-contract.yaml
+    file: design/{slug}/tech.md
+    patterns:
+      - 保真
+      - 视口
+      - DOM
+      - 截图
+  replay: sparrow-probe DES-09
+upstream:
+  - DES-05
+severity: ERROR
+when: has-contract

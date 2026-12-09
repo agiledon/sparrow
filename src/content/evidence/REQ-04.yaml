@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-04
+stage: requirement
+category: coverage-closed
+axes:
+  - completeness
+claim: 每条 EBP 中需本系统处理的步骤至少对应一个 BS-*。
+probe:
+  kind: set-subset
+  spec: |
+    left: catalog.ebp-system-steps
+    right: business-services.trace
+  replay: sparrow-probe REQ-04
+upstream:
+  - REQ-03
+severity: FATAL

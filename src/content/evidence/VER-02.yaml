@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: VER-02
+stage: verify
+category: change-archive
+axes:
+  - completeness
+claim: openBlocking 为空。
+probe:
+  kind: set-equal
+  spec: |
+    left: evidence/{slug}/apply/audit.yaml#openBlocking
+    right: []
+  replay: sparrow-probe VER-02
+upstream:
+  - APP-13
+severity: FATAL

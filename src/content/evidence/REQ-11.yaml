@@ -1,0 +1,21 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-11
+stage: requirement
+category: ui-contract-structure
+axes:
+  - completeness
+  - consistency
+claim: 每页 data-page 对应 ui-spec 页面；每页至少一个 data-region；build-ui-contract.mjs 退出码 0；契约含 prototypeHash。
+probe:
+  kind: command
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-spec.md
+    command: node scripts/build-ui-contract.mjs
+    requireKeys:
+      - prototypeHash
+  replay: sparrow-probe REQ-11
+upstream:
+  - REQ-10
+severity: FATAL
+when: has-ui

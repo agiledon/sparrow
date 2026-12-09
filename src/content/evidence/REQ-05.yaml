@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-05
+stage: requirement
+category: coverage-closed
+axes:
+  - completeness
+  - consistency
+claim: 每个 BS-* 至少出现在一条 EBP。
+probe:
+  kind: set-subset
+  spec: |
+    left: business-services.ids
+    right: catalog.ebp-bs
+  replay: sparrow-probe REQ-05
+upstream:
+  - REQ-04
+severity: FATAL

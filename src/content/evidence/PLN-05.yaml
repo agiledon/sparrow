@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: PLN-05
+stage: plan
+category: plan-evidence
+axes:
+  - correctness
+claim: 任务验收不得把 Stub/空实现/通用骨架写成完成条件。
+probe:
+  kind: regex
+  spec: |
+    file: design/{slug}/plan.md
+    forbid:
+      - Stub
+      - 空实现
+      - 通用骨架
+  replay: sparrow-probe PLN-05
+upstream:
+  - PLN-02
+severity: ERROR

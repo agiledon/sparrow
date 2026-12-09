@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-12
+stage: architecture
+category: ui-contract-structure
+axes:
+  - consistency
+  - correctness
+claim: 每个 required data-region 恰好一个组件；canvas 不得映射为 table/list；region 集合不等的页面不得共用骨架。
+probe:
+  kind: set-equal
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-contract.yaml
+    left: ui-contract.required-regions
+    right: ui-map.components
+  replay: sparrow-probe ARCH-12
+upstream:
+  - ARCH-10
+severity: ERROR
+when: has-contract

@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-06
+stage: design
+category: quality-traceable
+axes:
+  - consistency
+claim: 本 slug 相关 quality 条款被 tech 引用。
+probe:
+  kind: set-subset
+  spec: |
+    left: quality.ids-for-slug
+    right: design/{slug}/tech.md#quality-refs
+  replay: sparrow-probe DES-06
+upstream:
+  - ARCH-09
+  - DES-05
+severity: ERROR

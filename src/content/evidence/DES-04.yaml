@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-04
+stage: design
+category: service-contract-shape
+axes:
+  - consistency
+claim: architecture/api.md provided 路径集合 = 各 slug api.md 公开路径的并集。
+probe:
+  kind: set-equal
+  spec: |
+    left: architecture/api.md#provided
+    right: design/*/api.md#public-paths
+  replay: sparrow-probe DES-04
+upstream:
+  - DES-02
+severity: ERROR

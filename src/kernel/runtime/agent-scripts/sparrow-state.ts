@@ -34,6 +34,8 @@ import {
   type PipelineStatus,
   type PipelineStep,
 } from '../project-state.js';
+import { checkDoneGate, formatGateFailure, type AuditGateFail } from '../audit-gate.js';
+import type { EvidenceStage } from '../../content/evidence-types.js';
 
 const MODES = new Set<DevelopmentMode>(['tbd', 'greenfield', 'brownfield', 'increment']);
 const STEPS = new Set<PipelineStep>([
@@ -98,10 +100,19 @@ if (cmd === 'set-change') {
   process.exit(0);
 }
 
+function refuseIfAuditFails(stage: PipelineStep, slug?: string): void {
+  const result = checkDoneGate(root, { stage: stage as EvidenceStage, slug });
+  if (!result.ok) {
+    console.error(formatGateFailure(result as AuditGateFail));
+    process.exit(1);
+  }
+}
+
 if (cmd === 'set-step') {
   const [step, status] = args as [PipelineStep, PipelineStatus];
   if (!STEPS.has(step) || !STATUSES.has(status)) failUsage();
   try {
+    if (status === 'done') refuseIfAuditFails(step);
     printJson(saveProjectState(root, applyPipelineStep(loadProjectState(root), step, status)));
   } catch (err) {
     console.error(err instanceof Error ? err.message : String(err));
@@ -114,6 +125,7 @@ if (cmd === 'set-context') {
   const [slug, step, status] = args as [string, PipelineStep, PipelineStatus];
   if (!slug || !STEPS.has(step) || !STATUSES.has(status)) failUsage();
   try {
+    if (status === 'done') refuseIfAuditFails(step, slug);
     printJson(
       saveProjectState(root, applyPipelineContext(loadProjectState(root), slug, step, status))
     );

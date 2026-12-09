@@ -163,6 +163,26 @@ test('ingest discipline single source ingest-cli.md is referenced consistently',
   assert.doesNotMatch(requirements, /Python、unzip 手工解 docx/);
 });
 
+test('process and supporting skill bodies do not bind a host Task or subagent API', () => {
+  const schema = getSparrowSchema();
+  const forbidden = [
+    /Cursor Task/i,
+    /mcp_task/i,
+    /会话 fork/,
+    /subagent API/i,
+    /spawn a Task/i,
+  ];
+  for (const workflow of schema.workflows) {
+    const body = [
+      composeSkillBodyFromWorkflow(workflow.skillId),
+      ...Object.entries(skillExtras[workflow.skillId] ?? {}).map(([, content]) => content),
+    ].join('\n');
+    for (const pattern of forbidden) {
+      assert.doesNotMatch(body, pattern, `${workflow.skillId} contains ${pattern}`);
+    }
+  }
+});
+
 test('CLI launcher runs TypeScript source instead of a stale esbuild bundle', () => {
   const launcher = readFileSync(join(process.cwd(), 'bin/sparrow.js'), 'utf-8');
   assert.match(launcher, /const srcCli/);

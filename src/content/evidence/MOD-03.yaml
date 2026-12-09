@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-03
+stage: model
+category: domain-static-model
+axes:
+  - correctness
+claim: 跨聚合引用类型为 ID，而非对象类型。
+probe:
+  kind: regex
+  spec: |
+    file: design/{slug}/model.md
+    forbidCrossAggregateObjectRefs: true
+  replay: sparrow-probe MOD-03
+upstream:
+  - MOD-02
+severity: ERROR

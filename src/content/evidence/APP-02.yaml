@@ -1,0 +1,15 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-02
+stage: apply
+category: layering
+axes:
+  - correctness
+claim: 目录符合该语言的 DDD 四层布局。
+probe:
+  kind: files-exist
+  spec: |
+    layout: ddd-four-layers
+  replay: sparrow-probe APP-02
+upstream:
+  - PLN-06
+severity: ERROR

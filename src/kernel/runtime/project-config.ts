@@ -5,6 +5,33 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CONFIG_FILE, LEGACY_CONFIG_FILE, SPARROW_DIR } from './spec-paths.js';
+import { SEVERITY_LEVELS, type SeverityLevel } from '../content/evidence-types.js';
+
+export const DEFAULT_BLOCK_AT: SeverityLevel = 'ERROR';
+
+export function parseBlockAt(raw: unknown): SeverityLevel {
+  if (typeof raw === 'string' && (SEVERITY_LEVELS as readonly string[]).includes(raw)) {
+    return raw as SeverityLevel;
+  }
+  return DEFAULT_BLOCK_AT;
+}
+
+export function severityRank(level: SeverityLevel): number {
+  return SEVERITY_LEVELS.indexOf(level);
+}
+
+export function isBlockingSeverity(severity: SeverityLevel, blockAt: SeverityLevel): boolean {
+  return severityRank(severity) >= severityRank(blockAt);
+}
+
+export function readVerifyBlockAt(projectRoot: string): SeverityLevel {
+  const config = readProjectConfig(projectRoot);
+  const verify =
+    config.verify && typeof config.verify === 'object'
+      ? (config.verify as Record<string, unknown>)
+      : {};
+  return parseBlockAt(verify.blockAt);
+}
 
 export function configAbsPath(projectRoot: string): string {
   return join(projectRoot, CONFIG_FILE);

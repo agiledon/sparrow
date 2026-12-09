@@ -1,0 +1,21 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-10
+stage: architecture
+category: contract-binding
+axes:
+  - completeness
+  - consistency
+claim: 绑定表覆盖 ui-spec 每一操作；⚠️ 行数为 0。
+probe:
+  kind: set-equal
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-spec.md
+    left: ui-spec.operations
+    right: frontend.binding-rows
+    warnRows: 0
+  replay: sparrow-probe ARCH-10
+upstream:
+  - REQ-10
+severity: FATAL
+when: has-ui

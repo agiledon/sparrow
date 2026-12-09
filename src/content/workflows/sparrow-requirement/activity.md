@@ -14,7 +14,7 @@
 
 有 UI 探索时另写 `requirement/ui/` 下的规格、设计令牌、组件库与原型。未做 UI 则这些文件不存在。
 
-不得改模板章节结构。未涉及的质量属性维度直接省略。正文语言遵循 harness `common/always/document-language.md`（`sparrow-config.json` 的 `lang`）。
+不得改模板章节结构。未涉及的质量属性维度直接省略。正文语言遵循 harness `common/always/document-language.md`（`sparrow-config.json` 的 `lang`）。本阶段 `evidence/requirement/audit.yaml` 已写且门禁可通过。
 
 ## 按需加载
 

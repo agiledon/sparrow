@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-12
+stage: requirement
+category: ui-contract-structure
+axes:
+  - consistency
+claim: 每个 data-action 等于某个已有 BS-*（或文档化的 BS 动作 id）。
+probe:
+  kind: set-subset
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-contract.yaml
+    left: ui-contract.actions
+    right: business-services.ids
+  replay: sparrow-probe REQ-12
+upstream:
+  - REQ-11
+severity: ERROR
+when: has-ui

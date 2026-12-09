@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-08
+stage: architecture
+category: spec-slice
+axes:
+  - consistency
+claim: 该 BS 的 P-* 条数 = 源文档 EARS 验收条数。
+probe:
+  kind: count-equal
+  spec: |
+    left: spec.p-star
+    right: source.ears
+  replay: sparrow-probe ARCH-08
+upstream:
+  - ARCH-07
+severity: ERROR

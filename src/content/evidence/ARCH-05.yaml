@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-05
+stage: architecture
+category: bounded-context-topology
+axes:
+  - correctness
+claim: 客户-供应方有向图无环。
+probe:
+  kind: acyclic
+  spec: |
+    file: architecture/bounded-contexts.md
+    graph: customer-supplier
+  replay: sparrow-probe ARCH-05
+upstream:
+  - ARCH-04
+severity: ERROR

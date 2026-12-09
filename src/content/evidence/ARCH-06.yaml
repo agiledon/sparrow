@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-06
+stage: architecture
+category: spec-slice
+axes:
+  - completeness
+  - consistency
+claim: catalog 中每个 BS 恰好落入一个 design/{slug}/spec.md。
+probe:
+  kind: set-equal
+  spec: |
+    left: catalog.bs-ids
+    right: design-specs.bs-ids
+  replay: sparrow-probe ARCH-06
+upstream:
+  - REQ-05
+severity: FATAL

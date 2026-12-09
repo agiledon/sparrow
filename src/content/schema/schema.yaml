@@ -9,6 +9,7 @@ globalHarness:
     - constitution.md
     - common/always/interactive-interaction.md
     - common/always/document-language.md
+    - common/always/evidence-severity.md
   conditional:
     - path: common/conditional/brownfield.md
       when: .sparrow/sparrow-state.json 的 development-mode 为 brownfield
@@ -28,6 +29,7 @@ workflows:
       - requirement/requirements.md
       - requirement/ingest-cli.md
       - requirement/subdomains.md
+      - requirement/evidence.md
     requires: []
     share:
       - ubiquitous-language.md
@@ -75,6 +77,12 @@ workflows:
       - asset: ui-contract.yaml
         dest: "requirement/ui/ui-contract.yaml"
         optional: true
+      - asset: findings.yaml
+        dest: "evidence/requirement/findings.yaml"
+        optional: true
+      - asset: audit.yaml
+        dest: "evidence/requirement/audit.yaml"
+        optional: true
     scripts:
       - ensure-change-workspace.mjs
       - build-ui-contract.mjs
@@ -99,6 +107,7 @@ workflows:
       - arch/bounded-contexts.md
       - arch/spec-slice.md
       - arch/frontend.md
+      - arch/evidence.md
     requires:
       - requirement
     share:
@@ -129,6 +138,12 @@ workflows:
       - asset: ui-map.md
         dest: "design/{ui-slug}/ui-map.md"
         optional: true
+      - asset: findings.yaml
+        dest: "evidence/architecture/findings.yaml"
+        optional: true
+      - asset: audit.yaml
+        dest: "evidence/architecture/audit.yaml"
+        optional: true
     scripts:
       - sparrow-state.mjs
 
@@ -147,6 +162,7 @@ workflows:
     harness:
       - design/api-design.md
       - design/ui-fidelity.md
+      - design/evidence.md
     requires:
       - architecture
     share:
@@ -174,6 +190,12 @@ workflows:
         optional: true
       - asset: architecture-api.md
         dest: "architecture/api.md"
+      - asset: findings.yaml
+        dest: "evidence/{slug}/design/findings.yaml"
+        optional: true
+      - asset: audit.yaml
+        dest: "evidence/{slug}/design/audit.yaml"
+        optional: true
     scripts:
       - sparrow-state.mjs
   - id: model
@@ -192,6 +214,7 @@ workflows:
       - model/architecture.md
       - model/domain-modeling.md
       - model/view-modeling.md
+      - model/evidence.md
     requires:
       - design
     share:
@@ -212,6 +235,12 @@ workflows:
       - asset: model-interaction.md
         dest: "design/{slug}/model.md"
         optional: true
+      - asset: findings.yaml
+        dest: "evidence/{slug}/model/findings.yaml"
+        optional: true
+      - asset: audit.yaml
+        dest: "evidence/{slug}/model/audit.yaml"
+        optional: true
     scripts:
       - sparrow-state.mjs
   - id: plan
@@ -226,7 +255,8 @@ workflows:
     template: sparrow-plan/SKILL.md
     workflowBlock: sparrow-plan.md
     scope: slug
-    harness: []
+    harness:
+      - plan/evidence.md
     requires:
       - model
     share:
@@ -247,6 +277,12 @@ workflows:
       - asset: plan-interaction.md
         dest: "design/{slug}/plan.md"
         optional: true
+      - asset: findings.yaml
+        dest: "evidence/{slug}/plan/findings.yaml"
+        optional: true
+      - asset: audit.yaml
+        dest: "evidence/{slug}/plan/audit.yaml"
+        optional: true
     scripts:
       - sparrow-state.mjs
   - id: apply
@@ -263,6 +299,7 @@ workflows:
     scope: slug
     harness:
       - apply/implementation.md
+      - apply/evidence.md
     requires:
       - plan
     share:
@@ -284,12 +321,18 @@ workflows:
       - asset: fidelity_report.md
         dest: "design/{slug}/fidelity_report.md"
         optional: true
+      - asset: findings.yaml
+        dest: "evidence/{slug}/apply/findings.yaml"
+        optional: true
+      - asset: audit.yaml
+        dest: "evidence/{slug}/apply/audit.yaml"
+        optional: true
     scripts:
       - sparrow-state.mjs
   - id: verify
     skillId: sparrow-verify
     name: Sparrow Verify
-    description: Use when verifying bounded-context code against spec.md, api.md, tech.md, model.md, and UI contract fidelity.
+    description: Use when replaying registered evidence probes for a slug and recording a product-level integration check.
     phase: team
     order: 7
     nextSkill: sparrow-archive
@@ -299,7 +342,7 @@ workflows:
     workflowBlock: sparrow-verify.md
     scope: slug
     harness:
-      - apply/implementation.md
+      - verify/replay.md
     requires:
       - apply
     share:
@@ -314,8 +357,15 @@ workflows:
         dest: "project.md"
       - asset: verify_report.md
         dest: "design/{slug}/verify_report.md"
+      - asset: findings.yaml
+        dest: "evidence/{slug}/verify/findings.yaml"
+        optional: true
+      - asset: audit.yaml
+        dest: "evidence/{slug}/verify/audit.yaml"
+        optional: true
     scripts:
       - sparrow-state.mjs
+      - sparrow-probe.mjs
   - id: archive
     skillId: sparrow-archive
     name: Sparrow Archive
@@ -327,7 +377,8 @@ workflows:
     category: DDD
     template: sparrow-archive/SKILL.md
     workflowBlock: sparrow-archive.md
-    harness: []
+    harness:
+      - archive/evidence.md
     requires:
       - verify
     share:
@@ -352,6 +403,12 @@ workflows:
         optional: true
       - asset: bc-revision-history-entry.md
         dest: "docs/sparrow/master/architecture/bc-revision-history.md"
+        optional: true
+      - asset: findings.yaml
+        dest: "evidence/archive/findings.yaml"
+        optional: true
+      - asset: audit.yaml
+        dest: "evidence/archive/audit.yaml"
         optional: true
     scripts:
       - sparrow-state.mjs
@@ -389,3 +446,33 @@ workflows:
       - ubiquitous-language.md
       - version-metadata.md
       - project-md-update.md
+
+  - id: supporting-audit
+    skillId: sparrow-supporting-audit
+    name: Sparrow Audit
+    description: Use after writing a process-workflow artifact to run the stage evidence catalog, record findings, and produce audit.yaml. Same skill and files on every installed Agentic Coding Tool.
+    phase: product
+    order: 103
+    nextSkill: null
+    kind: supporting
+    category: DDD
+    template: sparrow-supporting-audit/SKILL.md
+    workflowBlock: null
+    harness:
+      - common/always/evidence-severity.md
+    requires: []
+    share:
+      - ubiquitous-language.md
+      - evidence-templates.md
+    outputs:
+      - asset: findings.yaml
+        dest: "evidence/{stage}/findings.yaml"
+      - asset: audit.yaml
+        dest: "evidence/{stage}/audit.yaml"
+    scripts:
+      - sparrow-probe.mjs
+      - sparrow-state.mjs
+    cliCommands:
+      - id: probe
+        usage: sparrow probe <id> [--slug <slug>] [--change-id <id>]
+        note: Mechanical evidence probe. Same exit codes as skill-local sparrow-probe.mjs. Do not wrap in skill scripts.

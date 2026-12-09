@@ -1,0 +1,14 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: VER-01
+stage: verify
+category: change-archive
+axes:
+  - consistency
+claim: 重放全部 replay，结果与事中审计一致。
+probe:
+  kind: command
+  spec: |
+    replay: all-catalog-ids
+  replay: sparrow-probe VER-01
+upstream: []
+severity: ERROR

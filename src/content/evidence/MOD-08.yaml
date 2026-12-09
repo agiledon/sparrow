@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-08
+stage: model
+category: layering
+axes:
+  - correctness
+claim: 调用边 ⊆ 允许表；禁止 AppService→聚合、聚合→端口等。
+probe:
+  kind: enum
+  spec: |
+    file: design/{slug}/model.md
+    allowedEdges: layering-table
+  replay: sparrow-probe MOD-08
+upstream:
+  - MOD-07
+severity: ERROR

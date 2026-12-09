@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-10
+stage: design
+category: contract-binding
+axes:
+  - consistency
+claim: 交互上下文 API 字段名 = 绑定表字段名（同一 BS id）。
+probe:
+  kind: set-equal
+  spec: |
+    skipIfMissing:
+      - architecture/frontend.md
+    left: design/{slug}/api.md#fields
+    right: architecture/frontend.md#binding-fields
+  replay: sparrow-probe DES-10
+upstream:
+  - ARCH-11
+severity: ERROR
+when: interaction

@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-02
+stage: requirement
+category: change-archive
+axes:
+  - consistency
+claim: proposal.md 的 development-mode 等于 .sparrow/sparrow-state.json。
+probe:
+  kind: set-equal
+  spec: |
+    leftFile: proposal.md
+    rightFile: ../../../../.sparrow/sparrow-state.json
+    extract:
+      left: development-mode
+      right: development-mode
+  replay: sparrow-probe REQ-02
+upstream:
+  - REQ-01
+severity: ERROR

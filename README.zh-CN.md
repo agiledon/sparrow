@@ -65,7 +65,7 @@ flowchart LR
 | 4 | `/sparrow-model @{slug}` | 团队级 | 领域建模（后端限界上下文）或 ViewModel + 与原型区域对齐的组件树（交互上下文） |
 | 5 | `/sparrow-plan @{slug}` | 团队级 | 制定实施计划，逐页包含 UI 保真验收标准，而非仅任务清单 |
 | 6 | `/sparrow-apply @{slug}` | 团队级 | 生成 DDD 结构化代码（后端）或前端 + BFF 代码（交互上下文），强制执行原型契约与 `fidelity_report.md` |
-| 7 | `/sparrow-verify @{slug}` | 团队级 | 对照 spec.md、api.md、tech.md、model.md 与 UI 契约（DOM + 截图）验证实现 |
+| 7 | `/sparrow-verify @{slug}` | 团队级 | 重放已登记证据 probe，并做产品级集成（与事中审计同一条 claim） |
 | 8 | `/sparrow-archive` | 产品级 | 收束全部 slug 的交付规格（不含源代码）并 promote 至 `master/` 做版本管理 |
 
 **过程工作流运行规则：**
@@ -74,6 +74,7 @@ flowchart LR
 - **团队级**步骤（3–7）**按 slug 运行**——每个限界上下文与交互上下文各跑一遍。所有上下文共用同一套命令且完全正交：无相互依赖，可按任意顺序或并行执行。
 - **产品级** `archive`（8）每个 change 在全部团队级 slug 完成后 **运行一次**——收束每个 slug 的交付规格（不含源代码）并 promote 至 `master/` 做版本管理。
 - 任一步骤完成后可暂停审阅、对话 refine 并重新运行——下一步始终读取最新版本。
+- 写出产物后执行 **事中审计**（`/sparrow-supporting-audit`，`stage=<工作流 id>`）。只有 `audit.yaml` 通过内核门禁才能 `done`。同一 skill、证据文件与 CLI 退出码适用于 Cursor、OpenCode、Claude Code、Codex、Pi、Qoder、Trae、Kiro。
 
 **规格布局**：活动变更在 `docs/sparrow/change/current/{change-id}/` 读写；已发布基线在 `docs/sparrow/master/`（首次 **archive promote** 后才有内容）。`development-mode`（`tbd` | `greenfield` | `increment` | `brownfield`）写在 `.sparrow/sparrow-state.json`。棕地过程流水线暂不支持。详见 [输出结构](#输出结构)。
 
@@ -89,12 +90,14 @@ flowchart LR
 |--------|------|------|
 | **Harness** | `/sparrow-supporting-harness` | 查看、添加与维护约束资产——项目级「必须 / 禁止」DDD 规则，过程工作流 skill 执行前会加载 |
 | **Reconcile** | `/sparrow-supporting-reconcile` | vibe coding 或 bugfix 后，将**现有**规格文档与 harness 约束与当前代码对齐——不改变架构、不新建规格文件 |
+| **Audit** | `/sparrow-supporting-audit` | 过程步骤写出产物后，按该阶段证据目录跑 probe 并写 `audit.yaml`。经用户勾选的每个工具安装；行为由文件与 CLI 决定，不绑定某一家执行工具 |
 
 **支持工作流典型用法：**
 
 - **过程步骤之前或期间** — 用 **harness** 添加项目专属约束（编码规范、命名规则、集成策略等），后续每个过程工作流 skill 都会强制执行。
 - **临时改动之后** — 当代码与规格出现漂移（手工修改、快速修复、探索性编码）时，用 **reconcile** 将文档与约束拉回与实现一致。
-- **verify 失败之后** — 若 P0/P1 问题源于规格漂移而非代码缺陷，先 reconcile，再重新运行 verify。
+- **写出过程产物之后** — 在 `done` 之前跑 **audit**。达到 `verify.blockAt`（缺省 `ERROR`）的发现阻断下一步；低于阈值的发现必须入账。
+- **verify 失败之后** — 若阻断项源于规格漂移而非代码缺陷，先 reconcile，再重新审计 / verify。
 
 ## 安装
 
@@ -299,10 +302,10 @@ sparrow update
 
 ### 步骤 7：sparrow-verify（团队级，按上下文）
 
-**输入**：已 apply 的代码 + change 内 `spec.md` / `api.md` / `tech.md` / `model.md`；交互上下文另加 `ui-contract.yaml`、`ui-map.md`、`fidelity_report.md`  
-**输出**：`design/{slug}/verify_report.md`
+**输入**：事中 `audit.yaml` / `findings.yaml` 以及该 slug 已登记的 `probe.replay`  
+**输出**：`design/{slug}/verify_report.md`（先按完整性 / 一致性 / 正确性分组，组内 FATAL→DEBUG）与 `evidence/{slug}/verify/audit.yaml`
 
-仅在所选 slug 完成 apply 后运行。交互上下文必须实际运行 DOM 保真用例与截图；缺 required 区域、结构塌缩、CTA 错位或画布表格化均为 P1（核心画布缺失可判 P0）。
+仅在所选 slug 完成 apply 后运行。它**重放**事中同一套证据 probe，不再从零对照四份 md。UI 契约 probe 仍须实际跑 DOM 命令，禁止只读报告。
 
 ### 步骤 8：sparrow-archive（产品级）
 
@@ -456,7 +459,7 @@ harness/
 
 ### sparrow-config.json
 
-项目工具配置：Sparrow 版本、已选 AI 工具、项目名、文档语言（`lang`，BCP 47），以及可选的 plugins。生成路径为 `.sparrow/sparrow-config.json`（会迁移旧的 `sparrow.json`）。`lang` 由 `--lang` 指定；省略时读取操作系统界面语言，失败则为 `zh-Hans`。再次 init 且未传 `--lang` 时保留已有 `lang`。各阶段 Markdown 规格使用该语言；源代码与 HTML 原型除外。`SD-`、`BS-` 这类缩写只出现在编号里。
+项目工具配置：Sparrow 版本、已选 AI 工具、项目名、文档语言（`lang`，BCP 47）、`verify.blockAt`（审计阻断阈值，缺省 `ERROR`），以及可选的 plugins。生成路径为 `.sparrow/sparrow-config.json`（会迁移旧的 `sparrow.json`）。`lang` 由 `--lang` 指定；省略时读取操作系统界面语言，失败则为 `zh-Hans`。再次 init 且未传 `--lang` 时保留已有 `lang` 与 `verify.blockAt`。各阶段 Markdown 规格使用该语言；源代码与 HTML 原型除外。`SD-`、`BS-` 这类缩写只出现在编号里。
 
 `sparrow init` 后的典型示例：
 
@@ -466,6 +469,7 @@ harness/
   "tools": ["cursor", "claude"],
   "projectName": "my-project",
   "lang": "zh-Hans",
+  "verify": { "blockAt": "ERROR" },
   "createdAt": "2026-09-20T08:00:00.000Z",
   "outputBase": "docs/sparrow",
   "codeBase": "backend",

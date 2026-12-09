@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-05
+stage: design
+category: tech-stack
+axes:
+  - completeness
+  - correctness
+claim: tech.md 选定栈为闭集，仅列用户确认项。
+probe:
+  kind: regex
+  spec: |
+    file: design/{slug}/tech.md
+    section: 选定栈
+  replay: sparrow-probe DES-05
+upstream:
+  - DES-01
+severity: ERROR

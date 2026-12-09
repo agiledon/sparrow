@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-07
+stage: apply
+category: tech-stack
+axes:
+  - consistency
+claim: lockfile/pom 与 tech 选定集相等；差集须先 revise tech。
+probe:
+  kind: lockfile-diff
+  spec: |
+    left: lockfile-or-pom
+    right: design/{slug}/tech.md#chosen
+  replay: sparrow-probe APP-07
+upstream:
+  - DES-05
+  - PLN-03
+severity: ERROR

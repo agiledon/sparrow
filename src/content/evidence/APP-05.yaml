@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-05
+stage: apply
+category: service-contract-shape
+axes:
+  - consistency
+  - correctness
+claim: handler 与 api.md 的 schema diff 为空。
+probe:
+  kind: schema-diff
+  spec: |
+    left: design/{slug}/api.md
+    right: handlers
+  replay: sparrow-probe APP-05
+upstream:
+  - DES-02
+severity: ERROR

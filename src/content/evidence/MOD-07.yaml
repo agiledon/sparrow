@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-07
+stage: model
+category: domain-static-model
+axes:
+  - consistency
+claim: 类图操作 ⊆ 序列图出现的操作。
+probe:
+  kind: set-subset
+  spec: |
+    left: design/{slug}/model.md#class-ops
+    right: design/{slug}/model.md#sequence-ops
+  replay: sparrow-probe MOD-07
+upstream:
+  - MOD-06
+severity: ERROR

@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-11
+stage: architecture
+category: contract-binding
+axes:
+  - consistency
+claim: 绑定表请求/响应字段名 ⊆ 对应 BS 输入/输出字段名。
+probe:
+  kind: set-subset
+  spec: |
+    skipIfMissing:
+      - architecture/frontend.md
+    left: frontend.binding-fields
+    right: business-services.io-fields
+  replay: sparrow-probe ARCH-11
+upstream:
+  - ARCH-10
+severity: ERROR
+when: has-ui

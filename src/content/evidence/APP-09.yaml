@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-09
+stage: apply
+category: ui-fidelity
+axes:
+  - consistency
+  - correctness
+claim: DOM 与契约的 region/CTA/stepper 一致；禁止不等 region 共用骨架。
+probe:
+  kind: dom
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-contract.yaml
+    contract: requirement/ui/ui-contract.yaml
+  replay: sparrow-probe APP-09
+upstream:
+  - PLN-08
+severity: ERROR
+when: has-contract

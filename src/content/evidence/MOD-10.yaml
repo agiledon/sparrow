@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-10
+stage: model
+category: interaction-aggregation
+axes:
+  - completeness
+  - consistency
+claim: 组件树 = ui-map 组件；ViewModel 字段 ⊇ 绑定表响应字段。
+probe:
+  kind: set-equal
+  spec: |
+    skipIfMissing:
+      - design/{slug}/ui-map.md
+    left: design/{slug}/model.md#components
+    right: design/{slug}/ui-map.md#components
+  replay: sparrow-probe MOD-10
+upstream:
+  - ARCH-12
+severity: ERROR
+when: interaction

@@ -67,6 +67,7 @@ function listFilesRecursive(dir, base = dir) {
 function shouldSkipPromote(rel) {
   const norm = rel.replace(/\\/g, "/");
   if (norm === "proposal.md" || norm === "delta.md") return true;
+  if (norm === "evidence" || norm.startsWith("evidence/")) return true;
   return /^design\/[^/]+\/plan\.md$/.test(norm);
 }
 function archiveAsset(name) {

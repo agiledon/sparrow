@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-13
+stage: apply
+category: change-archive
+axes:
+  - consistency
+claim: code_review.md 通过当且仅当 openBlocking 为空。
+probe:
+  kind: set-equal
+  spec: |
+    left: design/{slug}/code_review.md#pass
+    right: evidence/{slug}/apply/audit.yaml#openBlocking-empty
+  replay: sparrow-probe APP-13
+upstream:
+  - APP-01
+severity: ERROR

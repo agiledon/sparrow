@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: PLN-03
+stage: plan
+category: tech-stack
+axes:
+  - consistency
+claim: 脚手架任务依赖列表 = tech.md 选定依赖集合。
+probe:
+  kind: set-equal
+  spec: |
+    left: design/{slug}/plan.md#scaffold-deps
+    right: design/{slug}/tech.md#chosen-deps
+  replay: sparrow-probe PLN-03
+upstream:
+  - DES-05
+severity: ERROR

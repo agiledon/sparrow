@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-10
+stage: apply
+category: contract-binding
+axes:
+  - consistency
+  - correctness
+claim: 客户端 path+body ⊆ 对端 provided。
+probe:
+  kind: schema-diff
+  spec: |
+    left: client-calls
+    right: peer-provided
+  replay: sparrow-probe APP-10
+upstream:
+  - DES-07
+severity: ERROR

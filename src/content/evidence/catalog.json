@@ -1,0 +1,1404 @@
+[
+  {
+    "id": "REQ-01",
+    "stage": "requirement",
+    "category": "problem-space-structure",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "必产文件齐全：proposal.md、catalog.md、每子领域 subdomain.md 与对应 business-services.md、quality.md、project.md。",
+    "probe": {
+      "kind": "files-exist",
+      "spec": "paths:\n  - proposal.md\n  - requirement/business/catalog.md\n  - requirement/quality/quality.md\n  - project.md\nglobs:\n  - requirement/business/**/subdomain.md\n  - requirement/business/**/business-services.md\n",
+      "replay": "sparrow-probe REQ-01"
+    },
+    "upstream": [],
+    "severity": "FATAL"
+  },
+  {
+    "id": "REQ-02",
+    "stage": "requirement",
+    "category": "change-archive",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "proposal.md 的 development-mode 等于 .sparrow/sparrow-state.json。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "leftFile: proposal.md\nrightFile: ../../../../.sparrow/sparrow-state.json\nextract:\n  left: development-mode\n  right: development-mode\n",
+      "replay": "sparrow-probe REQ-02"
+    },
+    "upstream": [
+      "REQ-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "REQ-03",
+    "stage": "requirement",
+    "category": "coverage-closed",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "catalog.md 含价值流、结构索引、EBP→BS 表（步骤序号、BS-*、SD-*；四层另有 C-*/S-*，两层能力场景为「省略」）。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: requirement/business/catalog.md\npatterns:\n  - 价值流\n  - 结构索引\n  - EBP\n  - BS-\n",
+      "replay": "sparrow-probe REQ-03"
+    },
+    "upstream": [
+      "REQ-01"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "REQ-04",
+    "stage": "requirement",
+    "category": "coverage-closed",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "每条 EBP 中需本系统处理的步骤至少对应一个 BS-*。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: catalog.ebp-system-steps\nright: business-services.trace\n",
+      "replay": "sparrow-probe REQ-04"
+    },
+    "upstream": [
+      "REQ-03"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "REQ-05",
+    "stage": "requirement",
+    "category": "coverage-closed",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "每个 BS-* 至少出现在一条 EBP。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: business-services.ids\nright: catalog.ebp-bs\n",
+      "replay": "sparrow-probe REQ-05"
+    },
+    "upstream": [
+      "REQ-04"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "REQ-06",
+    "stage": "requirement",
+    "category": "coverage-closed",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "每个业务服务含编号、动宾名、作为…我想要…以便…描述、触发、基本流程、替代流程、EARS 验收、追溯。",
+    "probe": {
+      "kind": "regex",
+      "spec": "globs:\n  - requirement/business/**/business-services.md\npatterns:\n  - BS-\n  - 作为\n  - 我想要\n  - 以便\n  - 触发\n  - 基本流程\n  - 替代流程\n  - 验收\n  - 追溯\n",
+      "replay": "sparrow-probe REQ-06"
+    },
+    "upstream": [
+      "REQ-05"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "REQ-07",
+    "stage": "requirement",
+    "category": "coverage-closed",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "验收标准句式属于 harness 五种 EARS 句式之一。",
+    "probe": {
+      "kind": "regex",
+      "spec": "globs:\n  - requirement/business/**/business-services.md\npatterns:\n  - 当.*时\n  - 如果.*那么\n  - 在.*期间\n  - 凡是\n  - 系统应\n",
+      "replay": "sparrow-probe REQ-07"
+    },
+    "upstream": [
+      "REQ-06"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "REQ-08",
+    "stage": "requirement",
+    "category": "problem-space-structure",
+    "axes": [
+      "correctness",
+      "completeness"
+    ],
+    "claim": "已命名 BS 数未达阈值则禁止存在 capability.md/scenario.md；达到或超过阈值则场景含谁/为何/何时/做什么/何处。",
+    "probe": {
+      "kind": "files-exist",
+      "spec": "rule: problem-space-threshold\nforbiddenBelow:\n  - requirement/business/**/capability.md\n  - requirement/business/**/scenario.md\n",
+      "replay": "sparrow-probe REQ-08"
+    },
+    "upstream": [
+      "REQ-06"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "REQ-09",
+    "stage": "requirement",
+    "category": "quality-traceable",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "quality.md 无空章节；每条可观察质量条款标注至少一个 BS-*，且该 BS 存在。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: quality.bs-ids\nright: business-services.ids\n",
+      "replay": "sparrow-probe REQ-09"
+    },
+    "upstream": [
+      "REQ-06"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "REQ-10",
+    "stage": "requirement",
+    "category": "ui-contract-structure",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "每条 UI 操作流程步骤可回溯到 EBP-*，无孤儿页、无无 BS 的页面操作。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-spec.md\nleft: ui-spec.ebp-bs-page\nright: catalog.ebp-bs\n",
+      "replay": "sparrow-probe REQ-10"
+    },
+    "upstream": [
+      "REQ-04"
+    ],
+    "severity": "FATAL",
+    "when": "has-ui"
+  },
+  {
+    "id": "REQ-11",
+    "stage": "requirement",
+    "category": "ui-contract-structure",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "每页 data-page 对应 ui-spec 页面；每页至少一个 data-region；build-ui-contract.mjs 退出码 0；契约含 prototypeHash。",
+    "probe": {
+      "kind": "command",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-spec.md\ncommand: node scripts/build-ui-contract.mjs\nrequireKeys:\n  - prototypeHash\n",
+      "replay": "sparrow-probe REQ-11"
+    },
+    "upstream": [
+      "REQ-10"
+    ],
+    "severity": "FATAL",
+    "when": "has-ui"
+  },
+  {
+    "id": "REQ-12",
+    "stage": "requirement",
+    "category": "ui-contract-structure",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "每个 data-action 等于某个已有 BS-*（或文档化的 BS 动作 id）。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-contract.yaml\nleft: ui-contract.actions\nright: business-services.ids\n",
+      "replay": "sparrow-probe REQ-12"
+    },
+    "upstream": [
+      "REQ-11"
+    ],
+    "severity": "ERROR",
+    "when": "has-ui"
+  },
+  {
+    "id": "REQ-13",
+    "stage": "requirement",
+    "category": "change-archive",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "正文语言等于 sparrow-config.json 的 lang。",
+    "probe": {
+      "kind": "enum",
+      "spec": "config: .sparrow/sparrow-config.json\nfield: lang\n",
+      "replay": "sparrow-probe REQ-13"
+    },
+    "upstream": [
+      "REQ-01"
+    ],
+    "severity": "INFO"
+  },
+  {
+    "id": "ARCH-01",
+    "stage": "architecture",
+    "category": "bounded-context-topology",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "每个子领域在映射表有且仅有一行初始 BC。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: subdomain.slugs\nright: bounded-contexts.initial-slugs\n",
+      "replay": "sparrow-probe ARCH-01"
+    },
+    "upstream": [
+      "REQ-01"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "ARCH-02",
+    "stage": "architecture",
+    "category": "bounded-context-topology",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "偏离一对一的拆分/合并必须有非空「调整理由」。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: architecture/bounded-contexts.md\nwhen: mapping-adjusted\npatterns:\n  - 调整理由\n",
+      "replay": "sparrow-probe ARCH-02"
+    },
+    "upstream": [
+      "ARCH-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "ARCH-03",
+    "stage": "architecture",
+    "category": "bounded-context-topology",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "BC 名称为名词，不含「系统」「服务」后缀。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: architecture/bounded-contexts.md\nforbid:\n  - 系统$\n  - 服务$\n",
+      "replay": "sparrow-probe ARCH-03"
+    },
+    "upstream": [
+      "ARCH-01"
+    ],
+    "severity": "INFO"
+  },
+  {
+    "id": "ARCH-04",
+    "stage": "architecture",
+    "category": "bounded-context-topology",
+    "axes": [
+      "completeness",
+      "correctness"
+    ],
+    "claim": "每条跨 BC 边标注映射模式，且模式属于规定枚举。",
+    "probe": {
+      "kind": "enum",
+      "spec": "file: architecture/bounded-contexts.md\nenum:\n  - partnership\n  - shared-kernel\n  - customer-supplier\n  - conformist\n  - anticorruption-layer\n  - open-host-service\n  - published-language\n  - separate-ways\n",
+      "replay": "sparrow-probe ARCH-04"
+    },
+    "upstream": [
+      "ARCH-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "ARCH-05",
+    "stage": "architecture",
+    "category": "bounded-context-topology",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "客户-供应方有向图无环。",
+    "probe": {
+      "kind": "acyclic",
+      "spec": "file: architecture/bounded-contexts.md\ngraph: customer-supplier\n",
+      "replay": "sparrow-probe ARCH-05"
+    },
+    "upstream": [
+      "ARCH-04"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "ARCH-06",
+    "stage": "architecture",
+    "category": "spec-slice",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "catalog 中每个 BS 恰好落入一个 design/{slug}/spec.md。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: catalog.bs-ids\nright: design-specs.bs-ids\n",
+      "replay": "sparrow-probe ARCH-06"
+    },
+    "upstream": [
+      "REQ-05"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "ARCH-07",
+    "stage": "architecture",
+    "category": "spec-slice",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "spec 每条含身份字段与指向已存在 business-services.md#BS-* 的 source。",
+    "probe": {
+      "kind": "regex",
+      "spec": "globs:\n  - design/*/spec.md\npatterns:\n  - source:\n  - BS-\n",
+      "replay": "sparrow-probe ARCH-07"
+    },
+    "upstream": [
+      "ARCH-06"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "ARCH-08",
+    "stage": "architecture",
+    "category": "spec-slice",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "该 BS 的 P-* 条数 = 源文档 EARS 验收条数。",
+    "probe": {
+      "kind": "count-equal",
+      "spec": "left: spec.p-star\nright: source.ears\n",
+      "replay": "sparrow-probe ARCH-08"
+    },
+    "upstream": [
+      "ARCH-07"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "ARCH-09",
+    "stage": "architecture",
+    "category": "quality-traceable",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "quality.md 中标注了某 BS 的条款，必须出现在该 BS 所属 slug 的 P-* 列表。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: quality.bs-clauses\nright: spec.p-star-by-bs\n",
+      "replay": "sparrow-probe ARCH-09"
+    },
+    "upstream": [
+      "REQ-09",
+      "ARCH-08"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "ARCH-10",
+    "stage": "architecture",
+    "category": "contract-binding",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "绑定表覆盖 ui-spec 每一操作；⚠️ 行数为 0。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-spec.md\nleft: ui-spec.operations\nright: frontend.binding-rows\nwarnRows: 0\n",
+      "replay": "sparrow-probe ARCH-10"
+    },
+    "upstream": [
+      "REQ-10"
+    ],
+    "severity": "FATAL",
+    "when": "has-ui"
+  },
+  {
+    "id": "ARCH-11",
+    "stage": "architecture",
+    "category": "contract-binding",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "绑定表请求/响应字段名 ⊆ 对应 BS 输入/输出字段名。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "skipIfMissing:\n  - architecture/frontend.md\nleft: frontend.binding-fields\nright: business-services.io-fields\n",
+      "replay": "sparrow-probe ARCH-11"
+    },
+    "upstream": [
+      "ARCH-10"
+    ],
+    "severity": "ERROR",
+    "when": "has-ui"
+  },
+  {
+    "id": "ARCH-12",
+    "stage": "architecture",
+    "category": "ui-contract-structure",
+    "axes": [
+      "consistency",
+      "correctness"
+    ],
+    "claim": "每个 required data-region 恰好一个组件；canvas 不得映射为 table/list；region 集合不等的页面不得共用骨架。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-contract.yaml\nleft: ui-contract.required-regions\nright: ui-map.components\n",
+      "replay": "sparrow-probe ARCH-12"
+    },
+    "upstream": [
+      "ARCH-10"
+    ],
+    "severity": "ERROR",
+    "when": "has-contract"
+  },
+  {
+    "id": "ARCH-13",
+    "stage": "architecture",
+    "category": "interaction-aggregation",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "存在且仅一个交互上下文；frontend.md 与 design/{ui-slug}/spec.md 存在。",
+    "probe": {
+      "kind": "files-exist",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-spec.md\npaths:\n  - architecture/frontend.md\nglobs:\n  - design/*/spec.md\n",
+      "replay": "sparrow-probe ARCH-13"
+    },
+    "upstream": [
+      "REQ-10"
+    ],
+    "severity": "FATAL",
+    "when": "has-ui"
+  },
+  {
+    "id": "DES-01",
+    "stage": "design",
+    "category": "service-contract-shape",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "公开 API 个数 = 本 slug spec 中 BS 个数。",
+    "probe": {
+      "kind": "count-equal",
+      "spec": "left: design/{slug}/api.md#public-apis\nright: design/{slug}/spec.md#bs\n",
+      "replay": "sparrow-probe DES-01"
+    },
+    "upstream": [
+      "ARCH-06"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "DES-02",
+    "stage": "design",
+    "category": "service-contract-shape",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "每个 API 具备方法、路径、请求字段、响应字段、错误。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: design/{slug}/api.md\npatterns:\n  - 方法\n  - 路径\n  - 请求\n  - 响应\n  - 错误\n",
+      "replay": "sparrow-probe DES-02"
+    },
+    "upstream": [
+      "DES-01"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "DES-03",
+    "stage": "design",
+    "category": "service-contract-shape",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "组件图 required 接口 = 序列图中全部跨 BC 调用。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: design/{slug}/api.md#required\nright: design/{slug}/api.md#sequence-calls\n",
+      "replay": "sparrow-probe DES-03"
+    },
+    "upstream": [
+      "DES-02"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "DES-04",
+    "stage": "design",
+    "category": "service-contract-shape",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "architecture/api.md provided 路径集合 = 各 slug api.md 公开路径的并集。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: architecture/api.md#provided\nright: design/*/api.md#public-paths\n",
+      "replay": "sparrow-probe DES-04"
+    },
+    "upstream": [
+      "DES-02"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "DES-05",
+    "stage": "design",
+    "category": "tech-stack",
+    "axes": [
+      "completeness",
+      "correctness"
+    ],
+    "claim": "tech.md 选定栈为闭集，仅列用户确认项。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: design/{slug}/tech.md\nsection: 选定栈\n",
+      "replay": "sparrow-probe DES-05"
+    },
+    "upstream": [
+      "DES-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "DES-06",
+    "stage": "design",
+    "category": "quality-traceable",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "本 slug 相关 quality 条款被 tech 引用。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: quality.ids-for-slug\nright: design/{slug}/tech.md#quality-refs\n",
+      "replay": "sparrow-probe DES-06"
+    },
+    "upstream": [
+      "ARCH-09",
+      "DES-05"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "DES-07",
+    "stage": "design",
+    "category": "contract-binding",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "required 调用的对端已有 provided，或明确「待设计」且不得标完成。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: design/{slug}/api.md#required-paths\nright: architecture/api.md#provided\nallowPending: true\n",
+      "replay": "sparrow-probe DES-07"
+    },
+    "upstream": [
+      "DES-04"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "DES-08",
+    "stage": "design",
+    "category": "interaction-aggregation",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "BFF 端点数 = ui-spec 页面数；RealClient 目标 ⊆ architecture/api.md。",
+    "probe": {
+      "kind": "count-equal",
+      "spec": "skipIfMissing:\n  - architecture/frontend.md\nleft: design/{slug}/api.md#bff\nright: requirement/ui/ui-spec.md#pages\n",
+      "replay": "sparrow-probe DES-08"
+    },
+    "upstream": [
+      "ARCH-13"
+    ],
+    "severity": "ERROR",
+    "when": "interaction"
+  },
+  {
+    "id": "DES-09",
+    "stage": "design",
+    "category": "ui-fidelity",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "tech.md 写明保真命令、三视口、DOM 断言与截图。",
+    "probe": {
+      "kind": "regex",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-contract.yaml\nfile: design/{slug}/tech.md\npatterns:\n  - 保真\n  - 视口\n  - DOM\n  - 截图\n",
+      "replay": "sparrow-probe DES-09"
+    },
+    "upstream": [
+      "DES-05"
+    ],
+    "severity": "ERROR",
+    "when": "has-contract"
+  },
+  {
+    "id": "DES-10",
+    "stage": "design",
+    "category": "contract-binding",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "交互上下文 API 字段名 = 绑定表字段名（同一 BS id）。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "skipIfMissing:\n  - architecture/frontend.md\nleft: design/{slug}/api.md#fields\nright: architecture/frontend.md#binding-fields\n",
+      "replay": "sparrow-probe DES-10"
+    },
+    "upstream": [
+      "ARCH-11"
+    ],
+    "severity": "ERROR",
+    "when": "interaction"
+  },
+  {
+    "id": "MOD-01",
+    "stage": "model",
+    "category": "domain-static-model",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "每个聚合根对应恰好一个 Repository 端口。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: design/{slug}/model.md#aggregates\nright: design/{slug}/model.md#repositories\n",
+      "replay": "sparrow-probe MOD-01"
+    },
+    "upstream": [
+      "DES-01"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "MOD-02",
+    "stage": "model",
+    "category": "domain-static-model",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "实体与值对象均落在某聚合内，或显式标为瞬态。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: design/{slug}/model.md#entities-vo\nright: design/{slug}/model.md#aggregate-members\n",
+      "replay": "sparrow-probe MOD-02"
+    },
+    "upstream": [
+      "MOD-01"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "MOD-03",
+    "stage": "model",
+    "category": "domain-static-model",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "跨聚合引用类型为 ID，而非对象类型。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: design/{slug}/model.md\nforbidCrossAggregateObjectRefs: true\n",
+      "replay": "sparrow-probe MOD-03"
+    },
+    "upstream": [
+      "MOD-02"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "MOD-04",
+    "stage": "model",
+    "category": "domain-static-model",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "聚合根操作不是成对 getX/setX 且无其它业务操作。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: design/{slug}/model.md\nforbid: paired-get-set-only\n",
+      "replay": "sparrow-probe MOD-04"
+    },
+    "upstream": [
+      "MOD-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "MOD-05",
+    "stage": "model",
+    "category": "domain-invariants",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "每个 P-* 至少映射到一个操作或不变式名。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: design/{slug}/spec.md#p-star\nright: design/{slug}/model.md#operations\n",
+      "replay": "sparrow-probe MOD-05"
+    },
+    "upstream": [
+      "ARCH-08"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "MOD-06",
+    "stage": "model",
+    "category": "domain-static-model",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "api.md 每个 Command/Query 是任务树根节点。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: design/{slug}/api.md#commands-queries\nright: design/{slug}/model.md#task-roots\n",
+      "replay": "sparrow-probe MOD-06"
+    },
+    "upstream": [
+      "DES-02"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "MOD-07",
+    "stage": "model",
+    "category": "domain-static-model",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "类图操作 ⊆ 序列图出现的操作。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: design/{slug}/model.md#class-ops\nright: design/{slug}/model.md#sequence-ops\n",
+      "replay": "sparrow-probe MOD-07"
+    },
+    "upstream": [
+      "MOD-06"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "MOD-08",
+    "stage": "model",
+    "category": "layering",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "调用边 ⊆ 允许表；禁止 AppService→聚合、聚合→端口等。",
+    "probe": {
+      "kind": "enum",
+      "spec": "file: design/{slug}/model.md\nallowedEdges: layering-table\n",
+      "replay": "sparrow-probe MOD-08"
+    },
+    "upstream": [
+      "MOD-07"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "MOD-09",
+    "stage": "model",
+    "category": "persistence-mapping",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "tech 声明持久化时，每个需持久属性有映射行；一聚合一仓储。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: design/{slug}/model.md#persistent-attrs\nright: design/{slug}/model.md#mapping-rows\n",
+      "replay": "sparrow-probe MOD-09"
+    },
+    "upstream": [
+      "DES-05",
+      "MOD-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "MOD-10",
+    "stage": "model",
+    "category": "interaction-aggregation",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "组件树 = ui-map 组件；ViewModel 字段 ⊇ 绑定表响应字段。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "skipIfMissing:\n  - design/{slug}/ui-map.md\nleft: design/{slug}/model.md#components\nright: design/{slug}/ui-map.md#components\n",
+      "replay": "sparrow-probe MOD-10"
+    },
+    "upstream": [
+      "ARCH-12"
+    ],
+    "severity": "ERROR",
+    "when": "interaction"
+  },
+  {
+    "id": "PLN-01",
+    "stage": "plan",
+    "category": "plan-evidence",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "每个 spec BS、公开 API、聚合至少被一个 ## 任务 引用。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: spec.bs+api+aggregates\nright: design/{slug}/plan.md#tasks\n",
+      "replay": "sparrow-probe PLN-01"
+    },
+    "upstream": [
+      "MOD-01",
+      "DES-01"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "PLN-02",
+    "stage": "plan",
+    "category": "plan-evidence",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "每个任务挂至少一个证据 ID。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: design/{slug}/plan.md\npatterns:\n  - evidence:\n  - (REQ|ARCH|DES|MOD|PLN|APP)-\n",
+      "replay": "sparrow-probe PLN-02"
+    },
+    "upstream": [
+      "PLN-01"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "PLN-03",
+    "stage": "plan",
+    "category": "tech-stack",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "脚手架任务依赖列表 = tech.md 选定依赖集合。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: design/{slug}/plan.md#scaffold-deps\nright: design/{slug}/tech.md#chosen-deps\n",
+      "replay": "sparrow-probe PLN-03"
+    },
+    "upstream": [
+      "DES-05"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "PLN-04",
+    "stage": "plan",
+    "category": "persistence-mapping",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "基础设施任务写明库名/schema/迁移工具，且工具属于 tech.md。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: design/{slug}/plan.md\npatterns:\n  - schema\n  - 迁移\n",
+      "replay": "sparrow-probe PLN-04"
+    },
+    "upstream": [
+      "MOD-09",
+      "PLN-03"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "PLN-05",
+    "stage": "plan",
+    "category": "plan-evidence",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "任务验收不得把 Stub/空实现/通用骨架写成完成条件。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: design/{slug}/plan.md\nforbid:\n  - Stub\n  - 空实现\n  - 通用骨架\n",
+      "replay": "sparrow-probe PLN-05"
+    },
+    "upstream": [
+      "PLN-02"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "PLN-06",
+    "stage": "plan",
+    "category": "layering",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "任务顺序：领域 → 基础设施 → 应用 → api。",
+    "probe": {
+      "kind": "regex",
+      "spec": "file: design/{slug}/plan.md\norder:\n  - domain\n  - infrastructure\n  - application\n  - api\n",
+      "replay": "sparrow-probe PLN-06"
+    },
+    "upstream": [
+      "PLN-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "PLN-07",
+    "stage": "plan",
+    "category": "service-contract-shape",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "每个公开 API 有 qa 契约测试任务。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: design/{slug}/api.md#public-apis\nright: design/{slug}/plan.md#qa-contract-tasks\n",
+      "replay": "sparrow-probe PLN-07"
+    },
+    "upstream": [
+      "DES-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "PLN-08",
+    "stage": "plan",
+    "category": "ui-fidelity",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "每页任务列出契约 required region id；存在全页保真任务。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-contract.yaml\nleft: ui-contract.required-regions\nright: design/{slug}/plan.md#page-regions\n",
+      "replay": "sparrow-probe PLN-08"
+    },
+    "upstream": [
+      "DES-09"
+    ],
+    "severity": "ERROR",
+    "when": "interaction"
+  },
+  {
+    "id": "APP-01",
+    "stage": "apply",
+    "category": "plan-evidence",
+    "axes": [
+      "correctness",
+      "consistency"
+    ],
+    "claim": "仅当挂接的 probe 为绿时 checklist 可为 [x]。",
+    "probe": {
+      "kind": "command",
+      "spec": "file: design/{slug}/plan.md\nrequire: evidence-probes-green\n",
+      "replay": "sparrow-probe APP-01"
+    },
+    "upstream": [
+      "PLN-02"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-02",
+    "stage": "apply",
+    "category": "layering",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "目录符合该语言的 DDD 四层布局。",
+    "probe": {
+      "kind": "files-exist",
+      "spec": "layout: ddd-four-layers\n",
+      "replay": "sparrow-probe APP-02"
+    },
+    "upstream": [
+      "PLN-06"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-03",
+    "stage": "apply",
+    "category": "layering",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "领域层不含框架/ORM/HTTP/规则引擎具体类型。",
+    "probe": {
+      "kind": "import-graph",
+      "spec": "forbidInDomain:\n  - org.springframework\n  - jakarta.persistence\n  - org.neo4j\n  - org.drools\n  - redis\n  - kafka\n",
+      "replay": "sparrow-probe APP-03"
+    },
+    "upstream": [
+      "APP-02"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-04",
+    "stage": "apply",
+    "category": "layering",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "本模块不 import 其他 slug 的 domain/ 类型。",
+    "probe": {
+      "kind": "import-graph",
+      "spec": "forbid: cross-slug-domain\n",
+      "replay": "sparrow-probe APP-04"
+    },
+    "upstream": [
+      "APP-03"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-05",
+    "stage": "apply",
+    "category": "service-contract-shape",
+    "axes": [
+      "consistency",
+      "correctness"
+    ],
+    "claim": "handler 与 api.md 的 schema diff 为空。",
+    "probe": {
+      "kind": "schema-diff",
+      "spec": "left: design/{slug}/api.md\nright: handlers\n",
+      "replay": "sparrow-probe APP-05"
+    },
+    "upstream": [
+      "DES-02"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-06",
+    "stage": "apply",
+    "category": "domain-invariants",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "每个 P-* 的行为 probe 为真。「类/方法存在」不是 probe。",
+    "probe": {
+      "kind": "command",
+      "spec": "tests: p-star-behavior\nforbid: method-exists-only\n",
+      "replay": "sparrow-probe APP-06"
+    },
+    "upstream": [
+      "MOD-05"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-07",
+    "stage": "apply",
+    "category": "tech-stack",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "lockfile/pom 与 tech 选定集相等；差集须先 revise tech。",
+    "probe": {
+      "kind": "lockfile-diff",
+      "spec": "left: lockfile-or-pom\nright: design/{slug}/tech.md#chosen\n",
+      "replay": "sparrow-probe APP-07"
+    },
+    "upstream": [
+      "DES-05",
+      "PLN-03"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-08",
+    "stage": "apply",
+    "category": "persistence-mapping",
+    "axes": [
+      "completeness",
+      "correctness"
+    ],
+    "claim": "迁移版本递增；映射字段 round-trip 为绿。",
+    "probe": {
+      "kind": "command",
+      "spec": "migrations: increasing-versions\ntests: persistence-round-trip\n",
+      "replay": "sparrow-probe APP-08"
+    },
+    "upstream": [
+      "MOD-09",
+      "PLN-04"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-09",
+    "stage": "apply",
+    "category": "ui-fidelity",
+    "axes": [
+      "consistency",
+      "correctness"
+    ],
+    "claim": "DOM 与契约的 region/CTA/stepper 一致；禁止不等 region 共用骨架。",
+    "probe": {
+      "kind": "dom",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-contract.yaml\ncontract: requirement/ui/ui-contract.yaml\n",
+      "replay": "sparrow-probe APP-09"
+    },
+    "upstream": [
+      "PLN-08"
+    ],
+    "severity": "ERROR",
+    "when": "has-contract"
+  },
+  {
+    "id": "APP-10",
+    "stage": "apply",
+    "category": "contract-binding",
+    "axes": [
+      "consistency",
+      "correctness"
+    ],
+    "claim": "客户端 path+body ⊆ 对端 provided。",
+    "probe": {
+      "kind": "schema-diff",
+      "spec": "left: client-calls\nright: peer-provided\n",
+      "replay": "sparrow-probe APP-10"
+    },
+    "upstream": [
+      "DES-07"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-11",
+    "stage": "apply",
+    "category": "interaction-aggregation",
+    "axes": [
+      "correctness",
+      "consistency"
+    ],
+    "claim": "前端只请求 BFF；RealClient ⊆ architecture/api.md。",
+    "probe": {
+      "kind": "import-graph",
+      "spec": "skipIfMissing:\n  - architecture/frontend.md\nfrontendCalls: bff-only\n",
+      "replay": "sparrow-probe APP-11"
+    },
+    "upstream": [
+      "DES-08"
+    ],
+    "severity": "ERROR",
+    "when": "interaction"
+  },
+  {
+    "id": "APP-12",
+    "stage": "apply",
+    "category": "security-isolation",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "未授权/跨项目请求被拒绝。",
+    "probe": {
+      "kind": "command",
+      "spec": "tests: unauthorized-and-cross-project-rejected\n",
+      "replay": "sparrow-probe APP-12"
+    },
+    "upstream": [
+      "APP-06"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "APP-13",
+    "stage": "apply",
+    "category": "change-archive",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "code_review.md 通过当且仅当 openBlocking 为空。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: design/{slug}/code_review.md#pass\nright: evidence/{slug}/apply/audit.yaml#openBlocking-empty\n",
+      "replay": "sparrow-probe APP-13"
+    },
+    "upstream": [
+      "APP-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "VER-01",
+    "stage": "verify",
+    "category": "change-archive",
+    "axes": [
+      "consistency"
+    ],
+    "claim": "重放全部 replay，结果与事中审计一致。",
+    "probe": {
+      "kind": "command",
+      "spec": "replay: all-catalog-ids\n",
+      "replay": "sparrow-probe VER-01"
+    },
+    "upstream": [],
+    "severity": "ERROR"
+  },
+  {
+    "id": "VER-02",
+    "stage": "verify",
+    "category": "change-archive",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "openBlocking 为空。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: evidence/{slug}/apply/audit.yaml#openBlocking\nright: []\n",
+      "replay": "sparrow-probe VER-02"
+    },
+    "upstream": [
+      "APP-13"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "VER-03",
+    "stage": "verify",
+    "category": "change-archive",
+    "axes": [
+      "completeness"
+    ],
+    "claim": "unrecorded 为空，低于 blockAt 的发现均为 recorded。",
+    "probe": {
+      "kind": "set-equal",
+      "spec": "left: evidence/{slug}/apply/audit.yaml#unrecorded\nright: []\n",
+      "replay": "sparrow-probe VER-03"
+    },
+    "upstream": [
+      "VER-02"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "VER-04",
+    "stage": "verify",
+    "category": "ui-fidelity",
+    "axes": [
+      "correctness",
+      "consistency"
+    ],
+    "claim": "重新执行 DOM 保真命令，禁止只读报告。",
+    "probe": {
+      "kind": "dom",
+      "spec": "skipIfMissing:\n  - requirement/ui/ui-contract.yaml\nforbidReadOnlyReport: true\n",
+      "replay": "sparrow-probe VER-04"
+    },
+    "upstream": [
+      "APP-09"
+    ],
+    "severity": "ERROR",
+    "when": "has-contract"
+  },
+  {
+    "id": "VER-05",
+    "stage": "verify",
+    "category": "contract-binding",
+    "axes": [
+      "completeness",
+      "consistency",
+      "correctness"
+    ],
+    "claim": "绑定表操作对端可达且字段 diff 为空。",
+    "probe": {
+      "kind": "schema-diff",
+      "spec": "skipIfMissing:\n  - architecture/frontend.md\nleft: binding-table\nright: peer-provided\n",
+      "replay": "sparrow-probe VER-05"
+    },
+    "upstream": [
+      "APP-10"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "ARC-01",
+    "stage": "archive",
+    "category": "change-archive",
+    "axes": [
+      "completeness",
+      "consistency"
+    ],
+    "claim": "每个要归档 slug：verify+done 且 VER-02 成立。",
+    "probe": {
+      "kind": "command",
+      "spec": "check: sparrow-state check-archive\n",
+      "replay": "sparrow-probe ARC-01"
+    },
+    "upstream": [
+      "VER-02"
+    ],
+    "severity": "FATAL"
+  },
+  {
+    "id": "ARC-02",
+    "stage": "archive",
+    "category": "change-archive",
+    "axes": [
+      "correctness"
+    ],
+    "claim": "promote 排除 proposal.md、delta.md、design/*/plan.md。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "forbiddenPromote:\n  - proposal.md\n  - delta.md\n  - design/*/plan.md\n  - evidence/\n",
+      "replay": "sparrow-probe ARC-02"
+    },
+    "upstream": [
+      "ARC-01"
+    ],
+    "severity": "ERROR"
+  },
+  {
+    "id": "ARC-03",
+    "stage": "archive",
+    "category": "change-archive",
+    "axes": [
+      "completeness",
+      "correctness"
+    ],
+    "claim": "部分归档不得晋升未完成 slug。",
+    "probe": {
+      "kind": "set-subset",
+      "spec": "left: promote.slugs\nright: archive-ready.slugs\n",
+      "replay": "sparrow-probe ARC-03"
+    },
+    "upstream": [
+      "ARC-01"
+    ],
+    "severity": "FATAL"
+  }
+]

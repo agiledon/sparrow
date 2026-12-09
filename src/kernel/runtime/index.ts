@@ -35,7 +35,20 @@ export {
   type PromoteOptions,
 } from './spec-promote.js';
 export { initializeSpecLayout } from './spec-layout-init.js';
-export { readProjectConfig, writeProjectConfig } from './project-config.js';
+export {
+  readProjectConfig,
+  writeProjectConfig,
+  readVerifyBlockAt,
+  parseBlockAt,
+  DEFAULT_BLOCK_AT,
+} from './project-config.js';
+export {
+  checkDoneGate,
+  evaluateAuditDoc,
+  catalogIdsForStage,
+  type AuditGateResult,
+} from './audit-gate.js';
+export { runProbe } from './probe-runner.js';
 export { archivePromoteAsset } from './archive-promote-assets.js';
 export {
   generateProjectMdContent,

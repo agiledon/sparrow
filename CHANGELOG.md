@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Stage evidence catalog and in-stage audit**: Each process step has template-A evidence (`src/content/evidence/{id}.yaml`) whose `claim` is copied into harness MUST, `sparrow-supporting-audit`, and `sparrow-verify` replay. Findings use DEBUG…FATAL; `.sparrow/sparrow-config.json` `verify.blockAt` (default `ERROR`) blocks `done`. Mechanical kinds `files-exist` / `set-equal` / `count-equal` run via `sparrow-probe` / `sparrow probe <id>`. The audit skill is installed through every ToolCommandAdapter; `done` is a kernel refusal, not a host-specific sub-agent API.
+  - **阶段证据与事中审计**：同一条 claim 进入事前 harness、事中 `sparrow-supporting-audit`、事后 verify。`set-step`/`set-context done` 读取 `audit.yaml`；无审计或 `openBlocking` 非空则拒绝。与 Cursor / OpenCode / Claude Code / Codex / Pi / Qoder / Trae / Kiro 解耦。
+
 - **Machine-checkable UI contract**: Requirement prototypes are annotated with `data-region` / `data-role` / `data-action` / `data-cta`; `build-ui-contract.mjs` emits `requirement/ui/ui-contract.yaml`. Architecture writes `design/{ui-slug}/ui-map.md`, plan tasks carry per-region fidelity acceptance, apply produces `fidelity_report.md` with DOM tests and screenshots, and verify blocks missing regions, collapsed layouts, misplaced CTAs, and table-based canvases.
   - **可校验 UI 契约**：原型标注区域/操作/CTA，脚本生成契约；架构产出区域→组件映射；计划、实现、验证逐级以契约为门禁，防止用通用骨架替代原型。
 

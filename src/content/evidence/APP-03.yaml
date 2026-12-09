@@ -1,0 +1,21 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: APP-03
+stage: apply
+category: layering
+axes:
+  - correctness
+claim: 领域层不含框架/ORM/HTTP/规则引擎具体类型。
+probe:
+  kind: import-graph
+  spec: |
+    forbidInDomain:
+      - org.springframework
+      - jakarta.persistence
+      - org.neo4j
+      - org.drools
+      - redis
+      - kafka
+  replay: sparrow-probe APP-03
+upstream:
+  - APP-02
+severity: ERROR

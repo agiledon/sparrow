@@ -8,7 +8,7 @@
 - 交互上下文：同样落入 `design/{slug}/api.md` 与 `design/{slug}/tech.md`
 - 创建或更新 `architecture/api.md`
 
-不得改模板章节。
+不得改模板章节。本阶段 `evidence/{slug}/design/audit.yaml` 已写且门禁可通过。
 
 ## 按需加载
 

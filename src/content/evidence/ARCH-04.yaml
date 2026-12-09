@@ -1,0 +1,25 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-04
+stage: architecture
+category: bounded-context-topology
+axes:
+  - completeness
+  - correctness
+claim: 每条跨 BC 边标注映射模式，且模式属于规定枚举。
+probe:
+  kind: enum
+  spec: |
+    file: architecture/bounded-contexts.md
+    enum:
+      - partnership
+      - shared-kernel
+      - customer-supplier
+      - conformist
+      - anticorruption-layer
+      - open-host-service
+      - published-language
+      - separate-ways
+  replay: sparrow-probe ARCH-04
+upstream:
+  - ARCH-01
+severity: ERROR

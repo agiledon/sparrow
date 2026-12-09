@@ -1,0 +1,21 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-01
+stage: requirement
+category: problem-space-structure
+axes:
+  - completeness
+claim: 必产文件齐全：proposal.md、catalog.md、每子领域 subdomain.md 与对应 business-services.md、quality.md、project.md。
+probe:
+  kind: files-exist
+  spec: |
+    paths:
+      - proposal.md
+      - requirement/business/catalog.md
+      - requirement/quality/quality.md
+      - project.md
+    globs:
+      - requirement/business/**/subdomain.md
+      - requirement/business/**/business-services.md
+  replay: sparrow-probe REQ-01
+upstream: []
+severity: FATAL

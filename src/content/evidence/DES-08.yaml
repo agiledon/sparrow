@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-08
+stage: design
+category: interaction-aggregation
+axes:
+  - completeness
+  - consistency
+claim: BFF 端点数 = ui-spec 页面数；RealClient 目标 ⊆ architecture/api.md。
+probe:
+  kind: count-equal
+  spec: |
+    skipIfMissing:
+      - architecture/frontend.md
+    left: design/{slug}/api.md#bff
+    right: requirement/ui/ui-spec.md#pages
+  replay: sparrow-probe DES-08
+upstream:
+  - ARCH-13
+severity: ERROR
+when: interaction

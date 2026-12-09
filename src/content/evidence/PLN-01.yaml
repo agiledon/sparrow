@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: PLN-01
+stage: plan
+category: plan-evidence
+axes:
+  - completeness
+claim: "每个 spec BS、公开 API、聚合至少被一个 ## 任务 引用。"
+probe:
+  kind: set-subset
+  spec: |
+    left: spec.bs+api+aggregates
+    right: design/{slug}/plan.md#tasks
+  replay: sparrow-probe PLN-01
+upstream:
+  - MOD-01
+  - DES-01
+severity: FATAL

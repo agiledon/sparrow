@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-06
+stage: model
+category: domain-static-model
+axes:
+  - completeness
+  - consistency
+claim: api.md 每个 Command/Query 是任务树根节点。
+probe:
+  kind: set-equal
+  spec: |
+    left: design/{slug}/api.md#commands-queries
+    right: design/{slug}/model.md#task-roots
+  replay: sparrow-probe MOD-06
+upstream:
+  - DES-02
+severity: FATAL

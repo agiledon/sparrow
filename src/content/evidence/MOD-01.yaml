@@ -1,0 +1,17 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-01
+stage: model
+category: domain-static-model
+axes:
+  - completeness
+  - consistency
+claim: 每个聚合根对应恰好一个 Repository 端口。
+probe:
+  kind: set-equal
+  spec: |
+    left: design/{slug}/model.md#aggregates
+    right: design/{slug}/model.md#repositories
+  replay: sparrow-probe MOD-01
+upstream:
+  - DES-01
+severity: FATAL

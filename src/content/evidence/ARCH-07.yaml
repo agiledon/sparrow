@@ -1,0 +1,20 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: ARCH-07
+stage: architecture
+category: spec-slice
+axes:
+  - completeness
+  - consistency
+claim: spec 每条含身份字段与指向已存在 business-services.md#BS-* 的 source。
+probe:
+  kind: regex
+  spec: |
+    globs:
+      - design/*/spec.md
+    patterns:
+      - source:
+      - BS-
+  replay: sparrow-probe ARCH-07
+upstream:
+  - ARCH-06
+severity: FATAL

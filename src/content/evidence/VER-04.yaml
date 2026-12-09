@@ -1,0 +1,19 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: VER-04
+stage: verify
+category: ui-fidelity
+axes:
+  - correctness
+  - consistency
+claim: 重新执行 DOM 保真命令，禁止只读报告。
+probe:
+  kind: dom
+  spec: |
+    skipIfMissing:
+      - requirement/ui/ui-contract.yaml
+    forbidReadOnlyReport: true
+  replay: sparrow-probe VER-04
+upstream:
+  - APP-09
+severity: ERROR
+when: has-contract

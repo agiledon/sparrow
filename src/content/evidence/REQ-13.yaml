@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: REQ-13
+stage: requirement
+category: change-archive
+axes:
+  - consistency
+claim: 正文语言等于 sparrow-config.json 的 lang。
+probe:
+  kind: enum
+  spec: |
+    config: .sparrow/sparrow-config.json
+    field: lang
+  replay: sparrow-probe REQ-13
+upstream:
+  - REQ-01
+severity: INFO

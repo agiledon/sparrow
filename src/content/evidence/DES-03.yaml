@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: DES-03
+stage: design
+category: service-contract-shape
+axes:
+  - consistency
+claim: 组件图 required 接口 = 序列图中全部跨 BC 调用。
+probe:
+  kind: set-equal
+  spec: |
+    left: design/{slug}/api.md#required
+    right: design/{slug}/api.md#sequence-calls
+  replay: sparrow-probe DES-03
+upstream:
+  - DES-02
+severity: ERROR

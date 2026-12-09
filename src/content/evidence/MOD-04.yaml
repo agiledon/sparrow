@@ -1,0 +1,16 @@
+# Template A — do not edit by hand. Source: src/content/sync/evidence-definitions.mjs
+id: MOD-04
+stage: model
+category: domain-static-model
+axes:
+  - correctness
+claim: 聚合根操作不是成对 getX/setX 且无其它业务操作。
+probe:
+  kind: regex
+  spec: |
+    file: design/{slug}/model.md
+    forbid: paired-get-set-only
+  replay: sparrow-probe MOD-04
+upstream:
+  - MOD-01
+severity: ERROR
